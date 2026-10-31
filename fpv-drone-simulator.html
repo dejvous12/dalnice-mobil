@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPV Cinematic Simulátor</title>
+<style>
+  :root {
+    --osd: #ffffff;
+    --ok: #39ff6a;
+    --bad: #ff3b3b;
+    --warn: #ffd23b;
+    --panel: rgba(12, 16, 20, 0.92);
+    --line: rgba(255, 255, 255, 0.18);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #000; color: var(--osd);
+    font-family: "Courier New", ui-monospace, monospace;
+  }
+  canvas#gl { position: fixed; inset: 0; display: block; }
+  canvas#hud { position: fixed; inset: 0; pointer-events: none; z-index: 2; }
+  #osd {
+    position: fixed; inset: 0; pointer-events: none; z-index: 3;
+    font-weight: bold; font-size: 17px; letter-spacing: 1px;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 0 4px #000;
+  }
+  #osd > div { position: absolute; line-height: 1.35; }
+  .tl { top: 16px; left: 16px; }
+  .tc { top: 16px; left: 50%; transform: translateX(-50%); text-align: center; }
+  .tr { top: 16px; right: 16px; text-align: right; }
+  .ml { top: 50%; left: 16px; transform: translateY(-50%); }
+  .mr { top: 50%; right: 16px; transform: translateY(-50%); text-align: right; }
+  .bl { bottom: 16px; left: 16px; }
+  .br { bottom: 16px; right: 16px; text-align: right; }
+  .bc { bottom: 16px; left: 50%; transform: translateX(-50%); font-size: 13px; white-space: nowrap; opacity: 0.9; }
+  #ctrl.ok { color: var(--ok); }
+  #ctrl.bad { color: var(--bad); }
+  #warn { color: var(--bad); font-size: 26px; margin-top: 30vh; min-height: 30px; }
+  .big { font-size: 26px; }
+  .bar { width: 160px; height: 10px; border: 2px solid #fff; box-shadow: 0 0 0 1px #000; margin-top: 4px; }
+  .bar > div { height: 100%; width: 0; background: #fff; }
+  .dim { opacity: 0.75; font-size: 14px; }
+
+  .panel {
+    position: fixed; z-index: 10; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; padding: 16px 20px; color: #e8edf2;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; line-height: 1.5;
+    max-height: calc(100vh - 32px); overflow: auto;
+  }
+  .panel h2 { margin: 0 0 8px; font-size: 18px; }
+  .panel h3 { margin: 14px 0 6px; font-size: 14px; color: #9fb4c8; text-transform: uppercase; letter-spacing: 1px; }
+  .panel kbd {
+    display: inline-block; min-width: 22px; padding: 0 6px; border: 1px solid #667; border-bottom-width: 2px;
+    border-radius: 4px; background: #222831; font-family: ui-monospace, monospace; font-size: 12px; text-align: center;
+  }
+  #help { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); }
+  #help table { border-collapse: collapse; width: 100%; }
+  #help td { padding: 3px 6px; vertical-align: top; }
+  #help td:first-child { white-space: nowrap; }
+  #menu { right: 16px; top: 16px; width: min(400px, calc(100vw - 32px)); }
+  .row { display: grid; grid-template-columns: 1fr 120px 52px; gap: 8px; align-items: center; margin: 4px 0; }
+  .row input[type=range] { width: 100%; }
+  .row output { text-align: right; font-variant-numeric: tabular-nums; }
+  .map { display: grid; grid-template-columns: 70px 1fr 70px 60px; gap: 6px; align-items: center; margin: 4px 0; }
+  .map .val { font-family: ui-monospace, monospace; text-align: right; font-size: 12px; }
+  select, button {
+    background: #222831; color: #e8edf2; border: 1px solid #556; border-radius: 4px; padding: 4px 8px; font: inherit;
+  }
+  button { cursor: pointer; }
+  button:hover { background: #2d3540; }
+  .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  #axes { font-family: ui-monospace, monospace; font-size: 12px; color: #9fb4c8; word-break: break-all; }
+  [hidden] { display: none !important; }
+  #err { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-family: system-ui, sans-serif; }
+</style>
+</head>
+<body>
+
+<div id="osd">
+  <div class="tl">
+    <div id="ctrl" class="bad">Keyboard Mode</div>
+    <div>ACRO</div>
+    <div id="floor" class="dim">EXTERIÉR</div>
+  </div>
+  <div class="tc">
+    <div id="timer">00:00</div>
+    <div id="warn"></div>
+  </div>
+  <div class="tr">
+    <div id="bat" class="big">16.8V</div>
+    <div id="mah" class="dim">0 mAh</div>
+  </div>
+  <div class="ml">
+    <div>CAM <span id="tilt">15°</span></div>
+    <div class="dim">FOV <span id="fovv">95°</span></div>
+  </div>
+  <div class="mr">
+    <div id="alt">ALT 0.0m</div>
+    <div id="spd">0 km/h</div>
+  </div>
+  <div class="bl">
+    <div class="dim">THROTTLE</div>
+    <div id="thr" class="big">0%</div>
+    <div class="bar"><div id="thrbar"></div></div>
+  </div>
+  <div class="br">
+    <div id="att">P 0° R 0°</div>
+    <div id="hdg" class="dim">HDG 0°</div>
+  </div>
+  <div class="bc">[R] RESET &nbsp;·&nbsp; [M] MENU &nbsp;·&nbsp; [Q/E] CAM TILT &nbsp;·&nbsp; [H] NÁPOVĚDA</div>
+</div>
+
+<canvas id="hud"></canvas>
+
+<div id="help" class="panel">
+  <h2>FPV Cinematic Trainer – vila</h2>
+  <p style="margin:0 0 8px">Acro / Rate mód bez auto-levelingu. Startuješ před vchodem do vily. Proleť dveřmi, přízemím, nahoru úzkým schodištěm do patra a oknem ven nad bazén.</p>
+  <h3>Klávesnice</h3>
+  <table>
+    <tr><td><kbd>W</kbd> / <kbd>S</kbd></td><td>Throttle nahoru / dolů (hodnota zůstává, hover ≈ 42 %)</td></tr>
+    <tr><td><kbd>A</kbd> / <kbd>D</kbd></td><td>Yaw vlevo / vpravo</td></tr>
+    <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>Pitch dolů (dopředu) / nahoru</td></tr>
+    <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Roll vlevo / vpravo</td></tr>
+    <tr><td><kbd>Shift</kbd></td><td>Plná výchylka páček (jinak 70 %)</td></tr>
+    <tr><td><kbd>Q</kbd> / <kbd>E</kbd></td><td>Camera tilt − / +</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Reset dronu na start</td></tr>
+    <tr><td><kbd>M</kbd> · <kbd>H</kbd></td><td>Nastavení (rates, expo, FOV, mapování os) · tato nápověda</td></tr>
+  </table>
+  <h3>Gamepad / USB vysílačka (Mode 2)</h3>
+  <p style="margin:0">Levá páčka: Throttle / Yaw, pravá: Pitch / Roll. Připoj ovladač a pohni páčkou. Pokud osy nesedí, přemapuj je v menu <kbd>M</kbd>.</p>
+  <div class="btns"><button id="helpClose">Létat (H)</button></div>
+</div>
+
+<div id="menu" class="panel" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+if (!window.THREE) {
+  document.body.innerHTML = '<div id="err"><div><h2>Three.js se nepodařilo načíst</h2><p>Simulátor potřebuje připojení k internetu (cdnjs.cloudflare.com).</p></div></div>';
+  throw new Error('Three.js not loaded');
+}
+
+/* =====================================================================
+   NASTAVENÍ (ukládá se do localStorage)
+   ===================================================================== */
+const DEFAULTS = { tilt: 15, fov: 95, rateRP: 360, rateY: 220, expo: 0.45, deadzone: 0.05, maps: {} };
+const S = Object.assign({}, DEFAULTS);
+try { Object.assign(S, JSON.parse(localStorage.getItem('fpvCineSettings') || '{}')); } catch (e) {}
+function saveSettings() { try { localStorage.setItem('fpvCineSettings', JSON.stringify(S)); } catch (e) {} }
+
+/* =====================================================================
+   RENDERER, SCÉNA, SVĚTLA
+   ===================================================================== */
+const V3 = THREE.Vector3;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.domElement.id = 'gl';
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa8d3f2);
+scene.fog = new THREE.Fog(0xa8d3f2, 70, 230);
+
+scene.add(new THREE.HemisphereLight(0xeaf5ff, 0xb3a68f, 0.78));
+scene.add(new THREE.AmbientLight(0xffffff, 0.16));
+const sun = new THREE.DirectionalLight(0xfff0d8, 0.85);
+sun.position.set(26, 42, 20);
+sun.target.position.set(0, 0, -3);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 32, bottom: -32, near: 1, far: 130 });
+sun.shadow.bias = -0.0006;
+sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+
+/* =====================================================================
+   PROCEDURÁLNÍ TEXTURY (pro vnímání rychlosti a orientaci)
+   ===================================================================== */
+function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function canvasTex(size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+function planks(hue, sat, light, seed) {
+  return canvasTex(512, (g, s) => {
+    const r = rng(seed), rows = 8, h = s / rows;
+    for (let i = 0; i < rows; i++) {
+      let x = -r() * s * 0.6;
+      while (x < s) {
+        const w = s * (0.45 + r() * 0.55);
+        g.fillStyle = `hsl(${hue},${sat}%,${light - 6 + r() * 12}%)`;
+        g.fillRect(x, i * h, w, h);
+        g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(x, i * h, 2, h);
+        x += w;
+      }
+      g.fillStyle = 'rgba(0,0,0,0.32)'; g.fillRect(0, i * h, s, 2);
+    }
+    for (let k = 0; k < 500; k++) {
+      g.fillStyle = `rgba(50,25,8,${r() * 0.09})`;
+      g.fillRect(r() * s, r() * s, 10 + r() * 70, 1);
+    }
+  });
+}
+function tiles(base, grout, n, seed) {
+  return canvasTex(512, (g, s) => {
+    const r = rng(seed), t = s / n;
+    g.fillStyle = grout; g.fillRect(0, 0, s, s);
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      g.fillStyle = base; g.globalAlpha = 0.9 + r() * 0.1;
+      g.fillRect(i * t + 2, j * t + 2, t - 4, t - 4);
+    }
+    g.globalAlpha = 1;
+  });
+}
+function noise(c1, c2, seed, dots) {
+  return canvasTex(256, (g, s) => {
+    const r = rng(seed);
+    g.fillStyle = c1; g.fillRect(0, 0, s, s);
+    for (let k = 0; k < dots; k++) {
+      g.fillStyle = c2; g.globalAlpha = r() * 0.35;
+      g.fillRect(r() * s, r() * s, 1 + r() * 3, 1 + r() * 3);
+    }
+    g.globalAlpha = 1;
+  });
+}
+const TEX = {
+  oak: planks(32, 45, 50, 7),
+  deck: planks(22, 35, 34, 11),
+  greyWood: planks(30, 8, 62, 5),
+  tileLight: tiles('#dcd7cf', '#b7b1a8', 4, 3),
+  tileBath: tiles('#cfe4ea', '#9fb9c1', 6, 9),
+  poolTile: tiles('#6fcbe6', '#4aa6c4', 8, 13),
+  grass: noise('#5f9a45', '#2f5a22', 21, 2600),
+  concrete: noise('#a7a7a3', '#5d5d5a', 33, 1800),
+  carpet: noise('#8d8f96', '#5a5c63', 41, 3000),
+};
+
+/* =====================================================================
+   MATERIÁLY – záměrně kontrastní kategorie
+   ===================================================================== */
+const L = (color, o = {}) => new THREE.MeshLambertMaterial(Object.assign({ color }, o));
+const MAT = {
+  extWall: L(0xf4f2ed),          // fasáda – bílá
+  wallGround: L(0xe9d8bc),       // vnitřní stěny přízemí – teplá béžová
+  wallUpper: L(0xc9d6e0),        // vnitřní stěny patra – studená modrošedá
+  bathWall: L(0xa9d3dc),         // koupelna – tyrkys
+  frame: L(0x24282d),            // rámy oken a dveří – antracit
+  door: L(0x8b5a33),
+  slabEdge: L(0xb8b4ac),
+  ceiling: L(0xfbfbfa, { emissive: 0x4a4844 }),
+  roof: L(0x4e5258),
+  oakFloor: L(0xffffff, { map: TEX.oak }),
+  tileFloor: L(0xffffff, { map: TEX.tileLight }),
+  bathFloor: L(0xffffff, { map: TEX.tileBath }),
+  greyFloor: L(0xffffff, { map: TEX.greyWood }),
+  carpet: L(0xffffff, { map: TEX.carpet }),
+  concrete: L(0xffffff, { map: TEX.concrete }),
+  deck: L(0xffffff, { map: TEX.deck }),
+  grass: L(0xffffff, { map: TEX.grass }),
+  poolTile: L(0xffffff, { map: TEX.poolTile }),
+  water: L(0x1f9fd6, { transparent: true, opacity: 0.78 }),
+  glass: L(0xa8dcff, { transparent: true, opacity: 0.22, depthWrite: false }),
+  sofa: L(0x2e6e73), cushion: L(0x3f8d93), walnut: L(0x5a3a24), oak: L(0xa77a4e),
+  white: L(0xf6f6f3), black: L(0x121212), steel: L(0xa9b1b7), marble: L(0xeeeeea),
+  darkTop: L(0x2f2f2d), bedFrame: L(0x6f7f99), duvet: L(0xe8e2d6), pillow: L(0xffffff),
+  rug: L(0x9b8c78), rug2: L(0x6f5d73), plant: L(0x3d7c37), pot: L(0x7b5944),
+  leaves: L(0x4c8a3c), leaves2: L(0x3b7432), trunk: L(0x6b4b2e),
+  stone: L(0xcfcac0), car: L(0x9b1d20), tire: L(0x1b1b1b), pad: L(0xff7a1a), book1: L(0xb2423a), book2: L(0x3a6bb2), book3: L(0xd2a53a),
+  shade: L(0xfff1d0, { emissive: 0xffd9a0, emissiveIntensity: 0.6 }),
+  screen: L(0x0b1220, { emissive: 0x0d1d3a, emissiveIntensity: 0.6 }),
+};
+
+/* =====================================================================
+   STAVEBNÍ POMŮCKY + KOLIZNÍ AABB
+   ===================================================================== */
+const colliders = [];   // {x0,y0,z0,x1,y1,z1}
+function addCollider(x0, y0, z0, x1, y1, z1) { colliders.push({ x0, y0, z0, x1, y1, z1 }); }
+
+// box zadaný minimem a maximem
+function boxMM(x0, y0, z0, x1, y1, z1, mat, collide = true, cast = true) {
+  const w = x1 - x0, h = y1 - y0, d = z1 - z0;
+  if (w <= 0 || h <= 0 || d <= 0) return null;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  m.castShadow = cast; m.receiveShadow = true;
+  scene.add(m);
+  if (collide) addCollider(x0, y0, z0, x1, y1, z1);
+  return m;
+}
+// box zadaný středem v x/z a spodní hranou y
+function box(w, h, d, x, y, z, mat, collide = true) {
+  return boxMM(x - w / 2, y, z - d / 2, x + w / 2, y + h, z + d / 2, mat, collide);
+}
+function cyl(rTop, rBot, h, x, y, z, mat, collide = true, seg = 16) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, seg), mat);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = true; m.receiveShadow = true;
+  scene.add(m);
+  const r = Math.max(rTop, rBot);
+  if (collide) addCollider(x - r, y, z - r, x + r, y + h, z + r);
+  return m;
+}
+// vodorovná plocha s opakující se texturou (tileSize = metry na jednu dlaždici textury)
+function floorPlane(x0, z0, x1, z1, y, mat, tileSize = 4) {
+  const w = x1 - x0, d = z1 - z0;
+  const geo = new THREE.PlaneGeometry(w, d);
+  geo.rotateX(-Math.PI / 2);
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / tileSize, uv.getY(i) * d / tileSize);
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
+  m.receiveShadow = true;
+  scene.add(m);
+  return m;
+}
+
+/*  Stěna s otvory.
+    axis 'x' = stěna vede podél osy X v z = fixed; axis 'z' = podél osy Z v x = fixed.
+    openings: [{s, e, b, t, leaf}] – s/e podél stěny, b/t absolutní výška spodku / vršku otvoru.
+    leaf: +1 / −1 = otevřené dveřní křídlo kolmo na stěnu do strany +/−.            */
+function wall(axis, fixed, a0, a1, y0, y1, t, mat, openings = []) {
+  const seg = (s, e, yb, yt, m = mat, depth = t, collide = true) => {
+    if (e - s < 1e-3 || yt - yb < 1e-3) return;
+    if (axis === 'x') boxMM(s, yb, fixed - depth / 2, e, yt, fixed + depth / 2, m, collide);
+    else boxMM(fixed - depth / 2, yb, s, fixed + depth / 2, yt, e, m, collide);
+  };
+  const ops = openings.slice().sort((p, q) => p.s - q.s);
+  let cur = a0;
+  for (const o of ops) {
+    seg(cur, o.s, y0, y1);
+    seg(o.s, o.e, y0, o.b);
+    seg(o.s, o.e, o.t, y1);
+    // reálný rám – vystupuje 2 cm z líce stěny, antracitový
+    const f = 0.06, fd = t + 0.04;
+    seg(o.s, o.e, o.t - f, o.t, MAT.frame, fd);                // nadpraží
+    seg(o.s, o.s + f, o.b, o.t - f, MAT.frame, fd);            // levé ostění
+    seg(o.e - f, o.e, o.b, o.t - f, MAT.frame, fd);            // pravé ostění
+    if (o.b > y0 + 0.01) seg(o.s, o.e, o.b, o.b + f, MAT.frame, fd + 0.06); // parapet
+    if (o.leaf) {   // otevřené dveřní křídlo (90°)
+      const lw = (o.e - o.s) - 2 * f, lt = 0.04, lh = o.t - o.b - f - 0.01;
+      const off = fixed + o.leaf * (t / 2 + lw / 2);
+      if (axis === 'x') boxMM(o.s + f, o.b, off - lw / 2, o.s + f + lt, o.b + lh, off + lw / 2, MAT.door);
+      else boxMM(off - lw / 2, o.b, o.s + f, off + lw / 2, o.b + lh, o.s + f + lt, MAT.door);
+    }
+    cur = o.e;
+  }
+  seg(cur, a1, y0, y1);
+}
+
+/* =====================================================================
+   ROZMĚRY VILY
+   Půdorys x ∈ ⟨−10, 10⟩, z ∈ ⟨−8, 8⟩. Vchod na straně +z, terasa s bazénem na −z.
+   ===================================================================== */
+const WT = 0.25;            // obvodová stěna
+const IT = 0.15;            // vnitřní příčka
+const H1 = 3.0;             // strop přízemí (spodek stropní desky)
+const F2 = 3.2;             // podlaha patra
+const H2 = 6.2;             // strop patra
+const ix0 = -10 + WT / 2, ix1 = 10 - WT / 2, iz0 = -8 + WT / 2, iz1 = 8 - WT / 2; // vnitřní líc obvodu
+
+// Schodiště: x ∈ ⟨0.1, 1.3⟩, stoupá směrem +z z z=2.0 do z=6.8, 16 stupňů 0.2 × 0.3 m
+const ST = { x0: IT / 2, x1: 1.3, z0: 2.0, run: 0.3, rise: 0.2, n: 16 };
+const HOLE = { x0: IT / 2, x1: 1.5, z0: 2.0, z1: 6.5 };
+
+function buildHouse() {
+  /* ---------- OBVODOVÉ STĚNY – PŘÍZEMÍ ---------- */
+  wall('x', 8, -10 - WT / 2, 10 + WT / 2, 0, F2, WT, MAT.extWall, [
+    { s: -7.5, e: -4.5, b: 0.9, t: 2.4 },        // okno obývák
+    { s: -2.3, e: -0.8, b: 0, t: 2.35 },         // vstupní dveře
+    { s: 3.0, e: 6.0, b: 0.9, t: 2.4 },          // okno jídelna
+  ]);
+  wall('x', -8, -10 - WT / 2, 10 + WT / 2, 0, F2, WT, MAT.extWall, [
+    { s: -8.5, e: -2.5, b: 0, t: 2.65 },         // posuvné dveře obývák → terasa
+    { s: 2.5, e: 7.5, b: 0, t: 2.65 },           // posuvné dveře kuchyně → terasa
+  ]);
+  wall('z', -10, iz0, iz1, 0, F2, WT, MAT.extWall, [
+    { s: -6.5, e: -3.5, b: 0.9, t: 2.4 },
+  ]);
+  wall('z', 10, iz0, iz1, 0, F2, WT, MAT.extWall, [
+    { s: -4.0, e: -1.0, b: 1.05, t: 2.4 },       // okno nad kuchyňskou linkou
+  ]);
+
+  /* ---------- OBVODOVÉ STĚNY – PATRO ---------- */
+  wall('x', 8, -10 - WT / 2, 10 + WT / 2, F2, H2, WT, MAT.extWall, [
+    { s: -7.0, e: -4.0, b: 4.1, t: 5.6 },        // ložnice
+    { s: 5.5, e: 8.0, b: 4.8, t: 5.7 },          // koupelna (vysoké okno)
+  ]);
+  wall('x', -8, -10 - WT / 2, 10 + WT / 2, F2, H2, WT, MAT.extWall, [
+    { s: -8.5, e: -1.5, b: 3.4, t: 5.8 },        // panoramatické okno ložnice nad bazén
+    { s: 0.7, e: 2.3, b: 4.0, t: 5.6 },          // konec chodby
+    { s: 5.0, e: 8.0, b: 4.0, t: 5.6 },          // pracovna
+  ]);
+  wall('z', -10, iz0, iz1, F2, H2, WT, MAT.extWall, [
+    { s: -6.0, e: -3.5, b: 4.1, t: 5.6 },
+  ]);
+  wall('z', 10, iz0, iz1, F2, H2, WT, MAT.extWall, [
+    { s: -6.0, e: -2.0, b: 4.0, t: 5.6 },        // pracovna
+    { s: 4.0, e: 6.0, b: 4.8, t: 5.7 },          // koupelna
+  ]);
+
+  /* ---------- STROPNÍ DESKA S OTVOREM PRO SCHODIŠTĚ ---------- */
+  const slabMat = [MAT.slabEdge, MAT.slabEdge, MAT.concrete, MAT.ceiling, MAT.slabEdge, MAT.slabEdge];
+  boxMM(ix0, H1, iz0, HOLE.x0, F2, iz1, slabMat);
+  boxMM(HOLE.x1, H1, iz0, ix1, F2, iz1, slabMat);
+  boxMM(HOLE.x0, H1, iz0, HOLE.x1, F2, HOLE.z0, slabMat);
+  boxMM(HOLE.x0, H1, HOLE.z1, HOLE.x1, F2, iz1, slabMat);
+
+  /* ---------- STŘECHA ---------- */
+  boxMM(-10.7, H2, -8.7, 10.7, H2 + 0.3, 8.7, [MAT.roof, MAT.roof, MAT.roof, MAT.ceiling, MAT.roof, MAT.roof]);
+  boxMM(-10.75, H2 + 0.3, -8.75, 10.75, H2 + 0.42, 8.75, MAT.frame);   // atika
+
+  /* ---------- VNITŘNÍ PŘÍČKY – PŘÍZEMÍ ---------- */
+  wall('z', 0, iz0, iz1, 0, H1, IT, MAT.wallGround, [
+    { s: -6.0, e: -2.0, b: 0, t: 2.6 },          // široký průchod obývák ↔ kuchyně
+    { s: -0.4, e: 0.6, b: 0, t: 2.2, leaf: -1 }, // dveře u schodiště
+  ]);
+
+  /* ---------- VNITŘNÍ PŘÍČKY – PATRO ---------- */
+  wall('z', 0, iz0, iz1, F2, H2, IT, MAT.wallUpper, [
+    { s: -3.0, e: -2.0, b: F2, t: F2 + 2.1, leaf: -1 },   // ložnice
+  ]);
+  wall('z', 3, iz0, iz1, F2, H2, IT, MAT.wallUpper, [
+    { s: -4.0, e: -3.0, b: F2, t: F2 + 2.1, leaf: 1 },    // pracovna
+    { s: 3.5, e: 4.5, b: F2, t: F2 + 2.1, leaf: 1 },      // koupelna
+  ]);
+  wall('x', 1, 3 + IT / 2, ix1, F2, H2, IT, MAT.bathWall);  // koupelna | pracovna
+  // obklad koupelny
+  boxMM(ix1 - 0.02, F2, 1 + IT / 2, ix1, F2 + 1.5, iz1, MAT.bathWall, false, false);
+
+  /* ---------- PODLAHY ---------- */
+  floorPlane(ix0, iz0, -IT / 2, iz1, 0.012, MAT.oakFloor, 4);              // obývák – dub
+  floorPlane(IT / 2, iz0, ix1, iz1, 0.012, MAT.tileFloor, 2.4);           // kuchyně – dlažba
+  floorPlane(ix0, iz0, -IT / 2, iz1, F2 + 0.006, MAT.carpet, 3);         // ložnice – koberec
+  floorPlane(IT / 2, iz0, 3 - IT / 2, HOLE.z0 - 0.0, F2 + 0.006, MAT.greyFloor, 4); // chodba
+  floorPlane(HOLE.x1, HOLE.z0, 3 - IT / 2, iz1, F2 + 0.006, MAT.greyFloor, 4);
+  floorPlane(HOLE.x0, HOLE.z1, HOLE.x1, iz1, F2 + 0.006, MAT.greyFloor, 4);
+  floorPlane(3 + IT / 2, 1 + IT / 2, ix1, iz1, F2 + 0.006, MAT.bathFloor, 1.8);  // koupelna
+  floorPlane(3 + IT / 2, iz0, ix1, 1 - IT / 2, F2 + 0.006, MAT.oakFloor, 4);     // pracovna
+
+  buildStairs();
+  buildLiving();
+  buildKitchen();
+  buildBedroom();
+  buildBathroom();
+  buildOffice();
+  buildCorridor();
+}
+
+/* ---------- SCHODIŠTĚ + ZÁBRADLÍ (test přesnosti) ---------- */
+function buildStairs() {
+  const { x0, x1, z0, run, rise, n } = ST;
+  for (let i = 0; i < n; i++) {
+    const za = z0 + i * run, zb = za + run, top = (i + 1) * rise;
+    boxMM(x0, 0, za, x1, top - 0.04, zb, MAT.white);            // těleso stupně
+    boxMM(x0, top - 0.04, za - 0.02, x1 + 0.02, top, zb, MAT.oak); // dubová nášlapná deska
+  }
+  // linie hran stupňů: y = rise + (z − z0)/run * rise
+  const nose = z => rise + (z - z0) / run * rise;
+  const zTop = z0 + (n - 1) * run;
+  const RH = 0.9, rx = x1 + 0.04;
+  // sloupky zábradlí
+  for (let i = 0; i < n; i += 2) {
+    const z = z0 + i * run + run / 2, top = (i + 1) * rise;
+    boxMM(rx - 0.025, top, z - 0.025, rx + 0.025, nose(z) + RH, z + 0.025, MAT.frame);
+  }
+  // šikmé madlo (vizuál) + kolizní segmenty po stupních
+  const len = Math.hypot(zTop - z0, nose(zTop) - nose(z0));
+  const ang = Math.atan2(nose(zTop) - nose(z0), zTop - z0);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.05, len), MAT.frame);
+  rail.position.set(rx, (nose(z0) + nose(zTop)) / 2 + RH, (z0 + zTop) / 2);
+  rail.rotation.x = -ang;
+  rail.castShadow = true;
+  scene.add(rail);
+  // skleněná výplň zábradlí (šikmá – rozložená po stupních)
+  for (let i = 0; i < n - 1; i++) {
+    const za = z0 + i * run, zb = za + run;
+    addCollider(rx - 0.03, nose(za) + RH - 0.06, za, rx + 0.03, nose(zb) + RH + 0.04, zb);
+    boxMM(rx - 0.01, (i + 1) * rise + 0.05, za, rx + 0.01, nose(za) + RH - 0.05, zb, MAT.glass, true, false);
+  }
+
+  // zábradlí okolo otvoru v patře
+  const y = F2, hx = HOLE.x1 + 0.03;
+  for (let z = HOLE.z0; z <= HOLE.z1 + 0.01; z += 0.75) boxMM(hx - 0.025, y, z - 0.025, hx + 0.025, y + 1.0, z + 0.025, MAT.frame);
+  boxMM(hx - 0.035, y + 0.97, HOLE.z0 - 0.03, hx + 0.035, y + 1.03, HOLE.z1, MAT.frame);
+  boxMM(hx - 0.01, y + 0.08, HOLE.z0, hx + 0.01, y + 0.95, HOLE.z1, MAT.glass, true, false);
+  const hz = HOLE.z0 - 0.03;
+  boxMM(HOLE.x0, y + 0.97, hz - 0.035, hx, y + 1.03, hz + 0.035, MAT.frame);
+  boxMM(HOLE.x0, y + 0.08, hz - 0.01, hx, y + 0.95, hz + 0.01, MAT.glass, true, false);
+  boxMM(HOLE.x0 + 0.6, y, hz - 0.025, HOLE.x0 + 0.65, y + 1.0, hz + 0.025, MAT.frame);
+}
+
+/* ---------- OBÝVACÍ POKOJ ---------- */
+function buildLiving() {
+  // TV stěna – ořechový obklad
+  boxMM(ix0, 0, -2.4, ix0 + 0.1, H1, 2.4, MAT.walnut);
+  boxMM(ix0 + 0.1, 1.05, -1.05, ix0 + 0.16, 2.2, 1.05, MAT.black);
+  boxMM(ix0 + 0.16, 1.1, -1.0, ix0 + 0.165, 2.15, 1.0, MAT.screen, false, false);
+  boxMM(ix0 + 0.1, 0.12, -1.7, ix0 + 0.55, 0.5, 1.7, MAT.white);           // TV skříňka
+  boxMM(ix0 + 0.15, 0, -1.6, ix0 + 0.5, 0.12, 1.6, MAT.black);
+  // koberec
+  floorPlane(-7.6, -2.0, -3.4, 2.0, 0.02, MAT.rug, 4);
+  // konferenční stolek
+  boxMM(-6.7, 0.36, -0.85, -5.6, 0.42, 0.85, MAT.oak);
+  boxMM(-6.5, 0, -0.65, -5.8, 0.36, 0.65, MAT.black);
+  box(0.25, 0.12, 0.25, -6.2, 0.42, 0.3, MAT.marble, false);
+  // gauč (čelem k TV, tj. k −x)
+  boxMM(-4.45, 0.08, -1.7, -3.35, 0.42, 1.7, MAT.sofa);   // sedák
+  boxMM(-4.4, 0, -1.6, -3.4, 0.08, 1.6, MAT.black);
+  boxMM(-3.35, 0.08, -1.9, -3.1, 0.9, 1.9, MAT.sofa);      // opěradlo
+  boxMM(-4.45, 0.08, -1.9, -3.35, 0.62, -1.7, MAT.sofa);   // područky
+  boxMM(-4.45, 0.08, 1.7, -3.35, 0.62, 1.9, MAT.sofa);
+  boxMM(-4.35, 0.42, -1.62, -3.45, 0.55, -0.04, MAT.cushion, false);
+  boxMM(-4.35, 0.42, 0.04, -3.45, 0.55, 1.62, MAT.cushion, false);
+  boxMM(-3.45, 0.55, -1.3, -3.3, 0.85, -0.7, MAT.duvet, false);
+  // křeslo
+  boxMM(-6.6, 0.05, 3.0, -5.8, 0.45, 3.8, MAT.rug2);
+  boxMM(-6.6, 0.05, 3.8, -5.8, 0.85, 4.0, MAT.rug2);
+  // stojací lampa + teplé světlo
+  cyl(0.18, 0.2, 0.03, -3.0, 0, 2.5, MAT.black);
+  cyl(0.015, 0.015, 1.5, -3.0, 0.03, 2.5, MAT.black);
+  cyl(0.14, 0.24, 0.3, -3.0, 1.45, 2.5, MAT.shade);
+  const lamp = new THREE.PointLight(0xffc98a, 0.9, 9, 2);
+  lamp.position.set(-3.0, 1.45, 2.5);
+  scene.add(lamp);
+  // pokojová rostlina a police
+  cyl(0.25, 0.2, 0.45, -9.2, 0, 6.9, MAT.pot);
+  const pl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, 0), MAT.plant);
+  pl.position.set(-9.2, 1.0, 6.9); pl.castShadow = true; scene.add(pl);
+  addCollider(-9.6, 0.45, 6.5, -8.8, 1.5, 7.3);
+  boxMM(-9.6, 0, 4.5, -9.2, 2.0, 6.0, MAT.walnut);                // knihovna
+  for (let k = 0; k < 4; k++) boxMM(-9.55, 0.3 + k * 0.45, 4.6, -9.25, 0.55 + k * 0.45, 5.9, [MAT.book1, MAT.book2, MAT.book3][k % 3], false);
+}
+
+/* ---------- KUCHYNĚ + JÍDELNA ---------- */
+function buildKitchen() {
+  // linka podél pravé stěny
+  boxMM(ix1 - 0.62, 0, -6.5, ix1, 0.88, 1.0, MAT.white);
+  boxMM(ix1 - 0.66, 0.88, -6.5, ix1, 0.93, 1.0, MAT.darkTop);
+  boxMM(ix1 - 0.35, 1.6, -6.5, ix1, 2.4, -4.2, MAT.oak);      // horní skříňky
+  boxMM(ix1 - 0.35, 1.6, -0.8, ix1, 2.4, 1.0, MAT.oak);
+  boxMM(ix1 - 0.5, 0.93, -2.9, ix1 - 0.15, 0.95, -2.1, MAT.steel, false);  // dřez
+  boxMM(ix1 - 0.7, 0, 1.15, ix1, 2.2, 2.05, MAT.steel);       // lednice
+  // ostrůvek
+  boxMM(5.5, 0, -4.0, 6.5, 0.9, -1.0, MAT.walnut);
+  boxMM(5.35, 0.9, -4.15, 6.65, 0.95, -0.85, MAT.marble);
+  // barové židle
+  for (const z of [-3.5, -2.5, -1.5]) {
+    cyl(0.22, 0.22, 0.02, 4.85, 0, z, MAT.black, false);
+    cyl(0.03, 0.03, 0.68, 4.85, 0.02, z, MAT.steel, false);
+    cyl(0.2, 0.2, 0.07, 4.85, 0.7, z, MAT.sofa, false);
+    addCollider(4.63, 0, z - 0.22, 5.07, 0.77, z + 0.22);
+  }
+  // pendlová světla nad ostrůvkem
+  for (const z of [-3.4, -2.5, -1.6]) {
+    cyl(0.005, 0.005, 0.7, 6.0, 2.3, z, MAT.black, false, 4);
+    cyl(0.08, 0.14, 0.18, 6.0, 2.12, z, MAT.frame);
+  }
+  const pend = new THREE.PointLight(0xffd7a0, 0.7, 8, 2);
+  pend.position.set(6.0, 2.0, -2.5); scene.add(pend);
+  // jídelní stůl + 6 židlí
+  boxMM(3.9, 0.72, 3.5, 6.1, 0.77, 4.6, MAT.oak);
+  for (const [x, z] of [[4.0, 3.6], [6.0, 3.6], [4.0, 4.5], [6.0, 4.5]]) boxMM(x - 0.04, 0, z - 0.04, x + 0.04, 0.72, z + 0.04, MAT.black);
+  const chair = (x, z, dir) => {   // dir: směr opěradla 'n','s','e','w'
+    boxMM(x - 0.22, 0.44, z - 0.22, x + 0.22, 0.48, z + 0.22, MAT.walnut);
+    for (const [dx, dz] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) boxMM(x + dx - 0.02, 0, z + dz - 0.02, x + dx + 0.02, 0.44, z + dz + 0.02, MAT.black, false);
+    addCollider(x - 0.22, 0, z - 0.22, x + 0.22, 0.44, z + 0.22);
+    if (dir === 's') boxMM(x - 0.22, 0.48, z + 0.18, x + 0.22, 0.95, z + 0.22, MAT.walnut);
+    if (dir === 'n') boxMM(x - 0.22, 0.48, z - 0.22, x + 0.22, 0.95, z - 0.18, MAT.walnut);
+    if (dir === 'e') boxMM(x + 0.18, 0.48, z - 0.22, x + 0.22, 0.95, z + 0.22, MAT.walnut);
+    if (dir === 'w') boxMM(x - 0.22, 0.48, z - 0.22, x - 0.18, 0.95, z + 0.22, MAT.walnut);
+  };
+  chair(4.5, 3.15, 'n'); chair(5.5, 3.15, 'n');
+  chair(4.5, 4.95, 's'); chair(5.5, 4.95, 's');
+  chair(3.45, 4.05, 'w'); chair(6.55, 4.05, 'e');
+  cyl(0.005, 0.005, 0.9, 5.0, 2.1, 4.05, MAT.black, false, 4);
+  box(1.2, 0.06, 0.12, 5.0, 2.04, 4.05, MAT.frame);
+  const din = new THREE.PointLight(0xffd7a0, 0.55, 7, 2);
+  din.position.set(5.0, 1.9, 4.05); scene.add(din);
+}
+
+/* ---------- LOŽNICE ---------- */
+function buildBedroom() {
+  const y = F2;
+  boxMM(ix0, y, -1.15, ix0 + 0.1, y + 1.25, 1.15, MAT.walnut);             // čelo postele
+  boxMM(ix0 + 0.1, y, -0.95, ix0 + 2.3, y + 0.38, 0.95, MAT.bedFrame);     // rám
+  boxMM(ix0 + 0.15, y + 0.38, -0.9, ix0 + 2.25, y + 0.58, 0.9, MAT.pillow); // matrace
+  boxMM(ix0 + 0.75, y + 0.58, -0.92, ix0 + 2.3, y + 0.64, 0.92, MAT.duvet, false);
+  boxMM(ix0 + 0.18, y + 0.58, -0.8, ix0 + 0.6, y + 0.72, -0.08, MAT.pillow, false);
+  boxMM(ix0 + 0.18, y + 0.58, 0.08, ix0 + 0.6, y + 0.72, 0.8, MAT.pillow, false);
+  for (const s of [-1, 1]) {   // noční stolky + lampičky
+    boxMM(ix0 + 0.05, y, s * 1.2 - 0.25, ix0 + 0.5, y + 0.5, s * 1.2 + 0.25, MAT.oak);
+    cyl(0.1, 0.12, 0.22, ix0 + 0.28, y + 0.5, s * 1.2, MAT.shade);
+  }
+  boxMM(ix0 + 2.4, y, -0.8, ix0 + 2.8, y + 0.45, 0.8, MAT.rug2);           // lavice u nohou
+  floorPlane(ix0 + 1.2, -2.2, ix0 + 4.4, 2.2, y + 0.012, MAT.rug, 3);
+  // šatní skříň u přední stěny
+  const wx = -3.6;
+  boxMM(wx, y, iz1 - 0.62, wx + 3.2, y + 2.4, iz1, MAT.white);
+  for (let k = 1; k < 4; k++) boxMM(wx + k * 0.8 - 0.005, y + 0.05, iz1 - 0.635, wx + k * 0.8 + 0.005, y + 2.35, iz1 - 0.62, MAT.frame, false, false);
+  for (let k = 0; k < 4; k++) boxMM(wx + k * 0.8 + 0.66, y + 1.0, iz1 - 0.66, wx + k * 0.8 + 0.69, y + 1.4, iz1 - 0.62, MAT.steel, false, false);
+  // toaletka + zrcadlo
+  boxMM(-1.4, y, -7.6, -0.3, y + 0.75, -7.0, MAT.oak);
+  const bl = new THREE.PointLight(0xfff0da, 0.55, 10, 2);
+  bl.position.set(-5, H2 - 0.4, 0); scene.add(bl);
+  boxMM(-5.5, H2 - 0.06, -0.5, -4.5, H2, 0.5, MAT.shade, false);
+}
+
+/* ---------- KOUPELNA ---------- */
+function buildBathroom() {
+  const y = F2;
+  // volně stojící vana
+  boxMM(7.9, y, 6.85, 9.7, y + 0.58, iz1 - 0.05, MAT.white);
+  boxMM(8.0, y + 0.45, 6.95, 9.6, y + 0.56, iz1 - 0.15, MAT.water, false, false);
+  // umyvadlová skříňka + zrcadlo
+  boxMM(ix1 - 0.55, y + 0.3, 1.8, ix1, y + 0.85, 3.5, MAT.walnut);
+  boxMM(ix1 - 0.58, y + 0.85, 1.75, ix1, y + 0.9, 3.55, MAT.marble);
+  boxMM(ix1 - 0.03, y + 1.2, 1.9, ix1 - 0.01, y + 2.1, 3.4, MAT.steel, false, false);
+  // WC
+  boxMM(ix1 - 0.65, y, 4.35, ix1 - 0.15, y + 0.42, 4.75, MAT.white);
+  boxMM(ix1 - 0.18, y + 0.2, 4.3, ix1, y + 0.9, 4.8, MAT.white);
+  // sprchový kout se sklem
+  boxMM(3 + IT / 2, y, 6.6, 4.4, y + 0.04, iz1, MAT.stone, false);
+  boxMM(4.38, y, 6.6, 4.42, y + 2.0, iz1, MAT.glass, true, false);
+  boxMM(3 + IT / 2 + 0.02, y + 2.0, 7.2, 3.4, y + 2.04, 7.6, MAT.steel, false, false);
+  cyl(0.01, 0.01, 0.6, 3.25, y + 2.0, 7.4, MAT.steel, false, 4);
+}
+
+/* ---------- PRACOVNA ---------- */
+function buildOffice() {
+  const y = F2;
+  boxMM(ix1 - 0.75, y + 0.73, -5.2, ix1, y + 0.77, -2.8, MAT.oak);
+  boxMM(ix1 - 0.7, y, -5.15, ix1 - 0.65, y + 0.73, -2.85, MAT.black);
+  boxMM(ix1 - 0.05, y, -5.15, ix1, y + 0.73, -2.85, MAT.black);
+  boxMM(ix1 - 0.4, y + 0.77, -4.3, ix1 - 0.35, y + 1.2, -3.7, MAT.black);   // monitor
+  boxMM(ix1 - 1.3, y, -4.25, ix1 - 0.85, y + 0.5, -3.75, MAT.sofa);         // židle
+  boxMM(ix1 - 1.3, y + 0.5, -4.25, ix1 - 1.25, y + 1.05, -3.75, MAT.sofa);
+  // knihovna u příčky
+  boxMM(4.0, y, 1 - IT / 2 - 0.35, 7.0, y + 2.2, 1 - IT / 2, MAT.oak);
+  for (let k = 0; k < 5; k++)
+    boxMM(4.1, y + 0.15 + k * 0.42, 1 - IT / 2 - 0.37, 6.9, y + 0.4 + k * 0.42, 1 - IT / 2 - 0.3, [MAT.book1, MAT.book2, MAT.book3][k % 3], false);
+  // rozkládací pohovka
+  boxMM(4.0, y, -7.75, 6.4, y + 0.45, -6.95, MAT.rug2);
+  boxMM(4.0, y, -7.85, 6.4, y + 0.85, -7.6, MAT.rug2);
+}
+
+/* ---------- CHODBA PATRA ---------- */
+function buildCorridor() {
+  const y = F2;
+  boxMM(3 - IT / 2 - 0.3, y, -6.5, 3 - IT / 2, y + 0.8, -5.0, MAT.walnut);   // konzolový stolek
+  boxMM(3 - IT / 2 - 0.02, y + 1.3, -6.4, 3 - IT / 2, y + 2.1, -5.1, MAT.book2, false, false); // obraz
+  cyl(0.15, 0.12, 0.35, 0.5, y, -7.3, MAT.pot);
+  const p2 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 0), MAT.plant);
+  p2.position.set(0.5, y + 0.75, -7.3); p2.castShadow = true; scene.add(p2);
+  addCollider(0.1, y + 0.35, -7.7, 0.9, y + 1.15, -6.9);
+  const cl = new THREE.PointLight(0xfff0da, 0.45, 9, 2);
+  cl.position.set(2.2, H2 - 0.4, -1.5); scene.add(cl);
+  for (const z of [-5, -1.5, 2.5]) boxMM(1.95, H2 - 0.04, z - 0.15, 2.25, H2, z + 0.15, MAT.shade, false, false);
+}
+
+/* =====================================================================
+   EXTERIÉR – zahrada, terasa, bazén, pergola, stromy
+   ===================================================================== */
+const POOL = { x0: -6, x1: 4, z0: -15, z1: -11, water: -0.15, floor: -1.5 };
+function inPool(x, z) { return x > POOL.x0 && x < POOL.x1 && z > POOL.z0 && z < POOL.z1; }
+
+function buildExterior() {
+  // tráva kolem bazénu (4 plochy)
+  const G = 120;
+  floorPlane(-G, -G, G, POOL.z0, 0, MAT.grass, 6);
+  floorPlane(-G, POOL.z1, G, G, 0, MAT.grass, 6);
+  floorPlane(-G, POOL.z0, POOL.x0, POOL.z1, 0, MAT.grass, 6);
+  floorPlane(POOL.x1, POOL.z0, G, POOL.z1, 0, MAT.grass, 6);
+
+  // dřevěná terasa
+  const dy = 0.025, tz0 = -16.5, tz1 = -8 - WT / 2;
+  floorPlane(-10.5, POOL.z1, 10.5, tz1, dy, MAT.deck, 4);
+  floorPlane(-10.5, tz0, 10.5, POOL.z0, dy, MAT.deck, 4);
+  floorPlane(-10.5, POOL.z0, POOL.x0, POOL.z1, dy, MAT.deck, 4);
+  floorPlane(POOL.x1, POOL.z0, 10.5, POOL.z1, dy, MAT.deck, 4);
+
+  // bazén
+  const { x0, x1, z0, z1, floor } = POOL;
+  boxMM(x0 - 0.3, floor - 0.2, z0 - 0.3, x0, 0, z1 + 0.3, MAT.poolTile, false);
+  boxMM(x1, floor - 0.2, z0 - 0.3, x1 + 0.3, 0, z1 + 0.3, MAT.poolTile, false);
+  boxMM(x0, floor - 0.2, z0 - 0.3, x1, 0, z0, MAT.poolTile, false);
+  boxMM(x0, floor - 0.2, z1, x1, 0, z1 + 0.3, MAT.poolTile, false);
+  floorPlane(x0, z0, x1, z1, floor, MAT.poolTile, 2);
+  const water = floorPlane(x0, z0, x1, z1, POOL.water, MAT.water, 4);
+  water.receiveShadow = false;
+  addCollider(x0, floor, z0, x1, POOL.water, z1);             // hladina = tvrdý povrch
+  // obruba
+  boxMM(x0 - 0.35, 0, z0 - 0.35, x1 + 0.35, 0.06, z0, MAT.stone);
+  boxMM(x0 - 0.35, 0, z1, x1 + 0.35, 0.06, z1 + 0.35, MAT.stone);
+  boxMM(x0 - 0.35, 0, z0, x0, 0.06, z1, MAT.stone);
+  boxMM(x1, 0, z0, x1 + 0.35, 0.06, z1, MAT.stone);
+
+  // lehátka
+  for (const x of [-9.0, -7.6]) {
+    boxMM(x - 0.35, 0, -14.6, x + 0.35, 0.32, -12.8, MAT.white);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.7), MAT.white);
+    back.position.set(x, 0.55, -12.6); back.rotation.x = -0.75; back.castShadow = true; scene.add(back);
+    addCollider(x - 0.35, 0.3, -12.9, x + 0.35, 0.82, -12.3);
+  }
+  // slunečník
+  cyl(0.03, 0.03, 2.3, -8.3, 0, -15.6, MAT.steel);
+  const umb = new THREE.Mesh(new THREE.ConeGeometry(1.4, 0.45, 8), MAT.white);
+  umb.position.set(-8.3, 2.3, -15.6); umb.castShadow = true; scene.add(umb);
+  addCollider(-9.7, 2.07, -17.0, -6.9, 2.53, -14.2);
+
+  // pergola s venkovním sezením
+  const px = [5.3, 9.8], pz = [-9.0, -15.6];
+  for (const x of px) for (const z of pz) boxMM(x - 0.08, 0, z - 0.08, x + 0.08, 2.8, z + 0.08, MAT.frame);
+  for (const x of px) boxMM(x - 0.08, 2.6, pz[1] - 0.2, x + 0.08, 2.8, pz[0] + 0.2, MAT.frame);
+  for (let z = pz[1]; z <= pz[0] + 0.01; z += 0.55) boxMM(px[0] - 0.3, 2.8, z - 0.04, px[1] + 0.3, 2.9, z + 0.04, MAT.walnut);
+  boxMM(6.6, 0.72, -13.4, 8.6, 0.77, -11.4, MAT.oak);
+  boxMM(7.5, 0, -12.5, 7.7, 0.72, -12.3, MAT.frame);
+  boxMM(6.6, 0, -14.1, 8.6, 0.45, -13.7, MAT.walnut);
+  boxMM(6.6, 0, -11.1, 8.6, 0.45, -10.7, MAT.walnut);
+
+  // chodník k vchodu, příjezdová cesta, auto, startovací plocha
+  floorPlane(-2.5, 8 + WT / 2, -0.6, 18, 0.02, MAT.concrete, 2);
+  floorPlane(2.5, 8 + WT / 2, 8.5, 40, 0.015, MAT.concrete, 5);
+  boxMM(-2.6, 0, 8.1, -0.5, 0.12, 8.9, MAT.stone);               // schod před vchodem
+  boxMM(-2.3, 0.02, 14.3, -0.7, 0.03, 15.9, MAT.pad, false, false);  // startovací pad
+  boxMM(-1.6, 0.03, 14.6, -1.4, 0.035, 15.6, MAT.white, false, false);
+  // auto
+  boxMM(4.3, 0.25, 11.0, 6.3, 0.95, 15.6, MAT.car);
+  boxMM(4.45, 0.95, 12.2, 6.15, 1.45, 14.6, MAT.car);
+  boxMM(4.5, 0.97, 12.15, 6.1, 1.4, 12.18, MAT.glass, false, false);
+  for (const [x, z] of [[4.3, 11.8], [6.3, 11.8], [4.3, 14.8], [6.3, 14.8]]) {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.25, 14), MAT.tire);
+    t.rotation.z = Math.PI / 2; t.position.set(x, 0.33, z); t.castShadow = true; scene.add(t);
+  }
+
+  // stromy a keře
+  const trees = [[-15, 12], [-17, 2], [-15.5, -9], [14, 14], [16.5, 1], [15, -13], [-7, 23], [11, 25], [-19, -19], [0, -23], [12, -21], [-24, 10], [24, -4], [-12, -24]];
+  trees.forEach(([x, z], i) => {
+    const h = 2.4 + (i % 3) * 0.5, r = 1.4 + (i % 2) * 0.5;
+    cyl(0.16, 0.22, h, x, 0, z, MAT.trunk, true, 7);
+    const c = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), i % 2 ? MAT.leaves : MAT.leaves2);
+    c.position.set(x, h + r * 0.7, z); c.rotation.y = i; c.castShadow = true; scene.add(c);
+    const k = r * 0.8;
+    addCollider(x - k, h + r * 0.7 - k, z - k, x + k, h + r * 0.7 + k, z + k);
+  });
+  for (let i = 0; i < 12; i++) {  // živý plot podél terasy
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.55, 0), MAT.leaves);
+    const x = -11.2, z = -9 - i * 0.7;
+    b.position.set(x, 0.45, z); b.castShadow = true; scene.add(b);
+    addCollider(x - 0.45, 0, z - 0.45, x + 0.45, 0.95, z + 0.45);
+  }
+}
+
+buildHouse();
+buildExterior();
+
+/* =====================================================================
+   DRON + FPV KAMERA
+   ===================================================================== */
+const DRONE_R = 0.14;            // kolizní poloměr (≈ 3" cinewhoop)
+const G = 9.81;
+const MAX_ACC = 23.5;            // max. tah / hmotnost → hover ≈ 42 % plynu
+const DRAG_LIN = 0.32, DRAG_QUAD = 0.06;
+const RATE_TAU = 0.03;           // odezva motorů na změnu úhlové rychlosti [s]
+const PHYS_DT = 1 / 240;
+const START_POS = new V3(-1.5, DRONE_R + 0.04, 15.1);
+
+const droneObj = new THREE.Object3D();
+scene.add(droneObj);
+const cam = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.02, 600);
+cam.position.set(0, 0.02, -0.07);   // přední část dronu
+droneObj.add(cam);
+
+const drone = {
+  pos: START_POS.clone(), vel: new V3(), q: new THREE.Quaternion(), rate: new V3(),
+  thrKb: 0, flightTime: 0, mah: 0, crashT: 0, maxImpact: 0,
+};
+
+function applyCamera() {
+  cam.rotation.set(THREE.MathUtils.degToRad(S.tilt), 0, 0);
+  // S.fov je horizontální FOV → přepočet na vertikální (limit kvůli portrétu)
+  const aspect = window.innerWidth / window.innerHeight;
+  const vfov = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(S.fov) / 2) / aspect);
+  cam.fov = Math.min(115, THREE.MathUtils.radToDeg(vfov));
+  cam.aspect = aspect;
+  cam.updateProjectionMatrix();
+}
+applyCamera();
+
+function resetDrone() {
+  drone.pos.copy(START_POS);
+  drone.vel.set(0, 0, 0);
+  drone.rate.set(0, 0, 0);
+  drone.q.identity();                 // čelem k domu (−z)
+  drone.thrKb = 0;
+  drone.flightTime = 0;
+  drone.mah = 0;
+  drone.crashT = 0;
+}
+
+/* =====================================================================
+   FYZIKA (Acro / Rate mode)
+   ===================================================================== */
+const _q = new THREE.Quaternion(), _axis = new V3(), _up = new V3(), _acc = new V3(), _target = new V3();
+const D2R = Math.PI / 180;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+function physicsStep(dt, inp) {
+  // 1) Požadovaná úhlová rychlost v osách dronu (rate mode). Páčka ve středu = 0 °/s → dron drží náklon.
+  //    Osy těla: +X vpravo, +Y nahoru, −Z dopředu (nos).
+  _target.set(
+    -inp.pitch * S.rateRP * D2R,   // pitch: páčka dopředu = nos dolů
+    -inp.yaw * S.rateY * D2R,      // yaw: vpravo
+    -inp.roll * S.rateRP * D2R     // roll: vpravo
+  );
+  drone.rate.lerp(_target, 1 - Math.exp(-dt / RATE_TAU));
+  const w = drone.rate.length();
+  if (w > 1e-7) {
+    _axis.copy(drone.rate).divideScalar(w);
+    _q.setFromAxisAngle(_axis, w * dt);
+    drone.q.multiply(_q).normalize();   // rotace v lokálních osách
+  }
+
+  // 2) Síly: tah vždy ve směru lokální osy +Y, gravitace, odpor vzduchu
+  _up.set(0, 1, 0).applyQuaternion(drone.q);
+  _acc.copy(_up).multiplyScalar(inp.thr * MAX_ACC);
+  _acc.y -= G;
+  const sp = drone.vel.length();
+  _acc.addScaledVector(drone.vel, -(DRAG_LIN + DRAG_QUAD * sp));
+  drone.vel.addScaledVector(_acc, dt);
+  drone.pos.addScaledVector(drone.vel, dt);
+
+  // 3) Kolize
+  return collide();
+}
+
+// Kolize koule (dron) × AABB (stěny, stropy, nábytek) + zem. Při nárazu se dron zastaví.
+function collide() {
+  const p = drone.pos, R = DRONE_R, R2 = R * R;
+  let hit = false;
+  for (let iter = 0; iter < 4; iter++) {
+    let any = false;
+    for (let i = 0; i < colliders.length; i++) {
+      const c = colliders[i];
+      if (p.x < c.x0 - R || p.x > c.x1 + R || p.y < c.y0 - R || p.y > c.y1 + R || p.z < c.z0 - R || p.z > c.z1 + R) continue;
+      const cx = clamp(p.x, c.x0, c.x1), cy = clamp(p.y, c.y0, c.y1), cz = clamp(p.z, c.z0, c.z1);
+      const dx = p.x - cx, dy = p.y - cy, dz = p.z - cz;
+      const d2 = dx * dx + dy * dy + dz * dz;
+      if (d2 >= R2) continue;
+      if (d2 > 1e-12) {
+        const d = Math.sqrt(d2), k = (R - d) / d + 1e-4;
+        p.x += dx * k; p.y += dy * k; p.z += dz * k;
+      } else {
+        // střed uvnitř boxu → vytlačení po ose s nejmenší penetrací
+        const opts = [
+          [p.x - c.x0, 'x', c.x0 - R], [c.x1 - p.x, 'x', c.x1 + R],
+          [p.y - c.y0, 'y', c.y0 - R], [c.y1 - p.y, 'y', c.y1 + R],
+          [p.z - c.z0, 'z', c.z0 - R], [c.z1 - p.z, 'z', c.z1 + R],
+        ];
+        let best = opts[0];
+        for (const o of opts) if (o[0] < best[0]) best = o;
+        p[best[1]] = best[2];
+      }
+      any = hit = true;
+    }
+    if (!any) break;
+  }
+  // zem (mimo bazén – tam je kolizní hladina)
+  if (!inPool(p.x, p.z) && p.y < R) { p.y = R; hit = true; }
+  // hranice světa
+  if (Math.abs(p.x) > 110 || Math.abs(p.z) > 110 || p.y > 80) {
+    p.x = clamp(p.x, -110, 110); p.z = clamp(p.z, -110, 110); p.y = Math.min(p.y, 80); hit = true;
+  }
+  if (hit) {
+    const impact = drone.vel.length();
+    drone.vel.set(0, 0, 0);
+    return impact;
+  }
+  return 0;
+}
+
+/* =====================================================================
+   VSTUPY – Gamepad API (priorita) + klávesnice
+   ===================================================================== */
+const keys = new Set();
+const kb = { yaw: 0, pitch: 0, roll: 0 };
+const GAME_KEYS = ['KeyW', 'KeyS', 'KeyA', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
+let gpIndex = null, lastKbTime = -1, lastGpMove = 0, prevAxes = [];
+
+function isFormTarget(e) { const t = e.target; return t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA'); }
+window.addEventListener('keydown', e => {
+  if (isFormTarget(e) && e.code !== 'Escape' && e.code !== 'KeyM') return;
+  if (GAME_KEYS.includes(e.code) || e.code === 'Space') e.preventDefault();
+  keys.add(e.code);
+  if (GAME_KEYS.includes(e.code)) lastKbTime = performance.now();
+  if (e.repeat && (e.code === 'KeyR' || e.code === 'KeyM' || e.code === 'KeyH')) return;
+  switch (e.code) {
+    case 'KeyR': resetDrone(); break;
+    case 'KeyQ': setTilt(S.tilt - 1); break;
+    case 'KeyE': setTilt(S.tilt + 1); break;
+    case 'KeyM': toggleMenu(); break;
+    case 'KeyH': toggleHelp(); break;
+    case 'Escape': menuEl.hidden = true; helpEl.hidden = true; break;
+  }
+});
+window.addEventListener('keyup', e => keys.delete(e.code));
+window.addEventListener('blur', () => keys.clear());
+window.addEventListener('gamepadconnected', e => { gpIndex = e.gamepad.index; ensureMap(e.gamepad); if (!menuEl.hidden) buildMenu(); });
+window.addEventListener('gamepaddisconnected', e => { if (gpIndex === e.gamepad.index) gpIndex = null; });
+
+function setTilt(v) { S.tilt = clamp(Math.round(v), -10, 60); applyCamera(); saveSettings(); syncMenu(); }
+
+// deadzone (kolem středu) + EXPO křivka: f(x) = (1−e)·x + e·x³
+function shape(x) {
+  const a = Math.abs(x), dz = S.deadzone;
+  if (a <= dz) return 0;
+  const v = Math.min(1, (a - dz) / (1 - dz));
+  return Math.sign(x) * ((1 - S.expo) * v + S.expo * v * v * v);
+}
+
+function defaultMap(gp) {
+  if (gp && gp.mapping === 'standard') {
+    // běžný gamepad: LX=0, LY=1, RX=2, RY=3 (osy Y jsou nahoru záporné)
+    return { thr: { a: 1, i: true }, yaw: { a: 0, i: false }, pitch: { a: 3, i: true }, roll: { a: 2, i: false }, thrMode: 'center' };
+  }
+  // USB FPV vysílačka (EdgeTX/OpenTX joystick, pořadí AETR)
+  return { thr: { a: 2, i: false }, yaw: { a: 3, i: false }, pitch: { a: 1, i: false }, roll: { a: 0, i: false }, thrMode: 'absolute' };
+}
+function ensureMap(gp) {
+  if (!S.maps[gp.id]) { S.maps[gp.id] = defaultMap(gp); saveSettings(); }
+  return S.maps[gp.id];
+}
+function getGamepad() {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  if (gpIndex !== null && pads[gpIndex]) return pads[gpIndex];
+  for (const p of pads) if (p && p.connected && p.axes.length >= 2) { gpIndex = p.index; ensureMap(p); return p; }
+  return null;
+}
+const HOVER = G / MAX_ACC;
+function axisVal(gp, m) {
+  const v = gp.axes[m.a];
+  if (typeof v !== 'number' || isNaN(v)) return 0;
+  return clamp(m.i ? -v : v, -1, 1);
+}
+
+const input = { thr: 0, yaw: 0, pitch: 0, roll: 0, raw: { thr: 0, yaw: 0, pitch: 0, roll: 0 }, src: 'kb', gp: null };
+function readInput(dt) {
+  const gp = getGamepad();
+  input.gp = gp;
+  if (gp) {   // detekce pohybu páček → gamepad má přednost, dokud pilot nesáhne na klávesnici
+    for (let i = 0; i < gp.axes.length; i++) {
+      if (prevAxes[i] !== undefined && Math.abs(gp.axes[i] - prevAxes[i]) > 0.03) lastGpMove = performance.now();
+      prevAxes[i] = gp.axes[i];
+    }
+  }
+  if (gp && lastGpMove >= lastKbTime) {
+    const m = ensureMap(gp);
+    const t = axisVal(gp, m.thr), y = axisVal(gp, m.yaw), p = axisVal(gp, m.pitch), r = axisVal(gp, m.roll);
+    input.raw.thr = t; input.raw.yaw = y; input.raw.pitch = p; input.raw.roll = r;
+    if (m.thrMode === 'center') {   // samostředicí páčka: střed = hover
+      input.thr = t >= 0 ? HOVER + t * (1 - HOVER) : HOVER * (1 + t);
+      if (Math.abs(t) < S.deadzone) input.thr = HOVER;
+    } else {
+      input.thr = (t + 1) / 2;       // absolutní plyn vysílačky: dole 0 %, nahoře 100 %
+    }
+    input.thr = clamp(input.thr, 0, 1);
+    input.yaw = shape(y); input.pitch = shape(p); input.roll = shape(r);
+    input.src = 'gp';
+  } else {
+    // klávesnice: plyn se přičítá/odečítá a drží, páčky mají plynulý náběh
+    if (keys.has('KeyW')) drone.thrKb += 0.55 * dt;
+    if (keys.has('KeyS')) drone.thrKb -= 0.55 * dt;
+    drone.thrKb = clamp(drone.thrKb, 0, 1);
+    const full = keys.has('ShiftLeft') || keys.has('ShiftRight') ? 1 : 0.7;
+    const tgt = {
+      yaw: ((keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0)) * full,
+      pitch: ((keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0)) * full,
+      roll: ((keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0)) * full,
+    };
+    const k = 1 - Math.exp(-dt / 0.09);
+    for (const a of ['yaw', 'pitch', 'roll']) {
+      kb[a] += (tgt[a] - kb[a]) * k;
+      if (Math.abs(kb[a]) < 0.002) kb[a] = 0;
+    }
+    input.thr = drone.thrKb;
+    input.raw.thr = drone.thrKb * 2 - 1; input.raw.yaw = kb.yaw; input.raw.pitch = kb.pitch; input.raw.roll = kb.roll;
+    // klávesnice nepotřebuje deadzone, jen expo
+    const ex = x => (1 - S.expo) * x + S.expo * x * x * x;
+    input.yaw = ex(kb.yaw); input.pitch = ex(kb.pitch); input.roll = ex(kb.roll);
+    input.src = 'kb';
+  }
+  return input;
+}
+
+/* =====================================================================
+   OSD / HUD
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const el = {
+  ctrl: $('ctrl'), floor: $('floor'), timer: $('timer'), warn: $('warn'), bat: $('bat'), mah: $('mah'),
+  tilt: $('tilt'), fovv: $('fovv'), alt: $('alt'), spd: $('spd'), thr: $('thr'), thrbar: $('thrbar'), att: $('att'), hdg: $('hdg'),
+};
+const hud = $('hud'), hctx = hud.getContext('2d');
+let hudDpr = 1;
+function resizeHud() {
+  hudDpr = Math.min(window.devicePixelRatio || 1, 2);
+  hud.width = Math.round(window.innerWidth * hudDpr);
+  hud.height = Math.round(window.innerHeight * hudDpr);
+}
+resizeHud();
+
+const _e = new THREE.Euler(), _cp = new V3(), _fw = new V3(), _hf = new V3(), _hr = new V3(), _pa = new V3(), _pb = new V3();
+let osdAcc = 0;
+function updateOSD(dt, inp, impact) {
+  if (inp.thr > 0.02) drone.flightTime += dt;
+  drone.mah += inp.thr * inp.thr * 28 * 1000 / 3600 * dt;   // ~28 A při plném plynu
+  if (impact > 1.6) { drone.crashT = 1.2; drone.maxImpact = impact; }
+  drone.crashT = Math.max(0, drone.crashT - dt);
+
+  osdAcc += dt;
+  if (osdAcc < 1 / 20) return;   // OSD text 20 Hz
+  osdAcc = 0;
+
+  const gpOn = inp.src === 'gp';
+  el.ctrl.textContent = gpOn ? 'Gamepad Connected' : 'Keyboard Mode';
+  el.ctrl.className = gpOn ? 'ok' : 'bad';
+
+  const p = drone.pos;
+  const inside = p.x > -10 && p.x < 10 && p.z > -8 && p.z < 8;
+  el.floor.textContent = !inside ? 'EXTERIÉR' : (p.y < F2 - 0.1 ? 'PŘÍZEMÍ' : '1. PATRO');
+
+  const t = Math.floor(drone.flightTime);
+  el.timer.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+
+  const cellV = clamp(4.2 - drone.mah / 1300 * 0.75 - inp.thr * 0.25, 3.0, 4.2);
+  el.bat.textContent = (cellV * 4).toFixed(1) + 'V';
+  el.bat.style.color = cellV < 3.5 ? 'var(--bad)' : '';
+  el.mah.textContent = Math.round(drone.mah) + ' mAh';
+
+  el.tilt.textContent = S.tilt + '°';
+  el.fovv.textContent = S.fov + '°';
+  el.alt.textContent = 'ALT ' + (p.y - DRONE_R).toFixed(1) + 'm';
+  el.spd.textContent = Math.round(drone.vel.length() * 3.6) + ' km/h';
+
+  const thrPct = Math.round(inp.thr * 100);
+  el.thr.textContent = thrPct + '%';
+  el.thrbar.style.width = thrPct + '%';
+
+  _e.setFromQuaternion(drone.q, 'YXZ');
+  const pitch = -THREE.MathUtils.radToDeg(_e.x), roll = -THREE.MathUtils.radToDeg(_e.z);
+  let hdg = THREE.MathUtils.radToDeg(-_e.y); hdg = (hdg % 360 + 360) % 360;
+  el.att.textContent = `P ${pitch.toFixed(0)}° R ${roll.toFixed(0)}°`;
+  el.hdg.textContent = 'HDG ' + hdg.toFixed(0).padStart(3, '0') + '°';
+
+  if (drone.crashT > 0) el.warn.textContent = 'CRASH';
+  else if (inp.thr < 0.02 && p.y < DRONE_R + 0.05) el.warn.textContent = '';
+  else if (cellV < 3.5) el.warn.textContent = 'LOW BATTERY';
+  else el.warn.textContent = '';
+}
+
+function drawHUD(inp) {
+  const w = hud.width, h = hud.height, d = hudDpr, c = hctx;
+  c.clearRect(0, 0, w, h);
+  c.lineCap = 'round';
+  const stroke = (lw, fn) => {   // bílá čára s černým lemem (styl OSD)
+    c.strokeStyle = 'rgba(0,0,0,0.75)'; c.lineWidth = (lw + 2.5) * d; c.beginPath(); fn(); c.stroke();
+    c.strokeStyle = '#fff'; c.lineWidth = lw * d; c.beginPath(); fn(); c.stroke();
+  };
+  const cx = w / 2, cy = h / 2;
+
+  // zaměřovač
+  stroke(2, () => {
+    c.moveTo(cx - 14 * d, cy); c.lineTo(cx - 5 * d, cy);
+    c.moveTo(cx + 5 * d, cy); c.lineTo(cx + 14 * d, cy);
+    c.moveTo(cx, cy - 5 * d); c.lineTo(cx, cy - 12 * d);
+  });
+
+  // umělý horizont (z orientace kamery – zahrnuje camera tilt)
+  cam.getWorldPosition(_cp);
+  cam.getWorldDirection(_fw);
+  _hf.set(_fw.x, 0, _fw.z);
+  if (_hf.lengthSq() > 1e-4) {
+    _hf.normalize();
+    _hr.set(-_hf.z, 0, _hf.x);
+    _pa.copy(_cp).addScaledVector(_hf, 200).addScaledVector(_hr, -40).project(cam);
+    _pb.copy(_cp).addScaledVector(_hf, 200).addScaledVector(_hr, 40).project(cam);
+    if (_pa.z < 1 && _pb.z < 1) {
+      const ax = (_pa.x + 1) / 2 * w, ay = (1 - _pa.y) / 2 * h, bx = (_pb.x + 1) / 2 * w, by = (1 - _pb.y) / 2 * h;
+      const mx = (ax + bx) / 2, my = (ay + by) / 2;
+      let dx = bx - ax, dy = by - ay; const ln = Math.hypot(dx, dy) || 1; dx /= ln; dy /= ln;
+      // horizont "přišpendlíme" do středu po svislé ose obrazovky, aby zůstal viditelný
+      const t = ((cx - mx) * dx + (cy - my) * dy);
+      let hx = mx + dx * t, hy = my + dy * t;
+      const lim = h * 0.32;
+      const off = (hx - cx) * -dy + (hy - cy) * dx;   // kolmá vzdálenost od středu
+      const offC = clamp(off, -lim, lim);
+      hx = cx + -dy * offC; hy = cy + dx * offC;
+      const r1 = Math.min(w, h) * 0.07, r2 = Math.min(w, h) * 0.2;
+      c.globalAlpha = Math.abs(off) > lim ? 0.35 : 0.9;
+      stroke(2, () => {
+        c.moveTo(hx - dx * r2, hy - dy * r2); c.lineTo(hx - dx * r1, hy - dy * r1);
+        c.moveTo(hx + dx * r1, hy + dy * r1); c.lineTo(hx + dx * r2, hy + dy * r2);
+        // malé svislé zarážky na koncích (ukazují "nahoru")
+        c.moveTo(hx - dx * r2, hy - dy * r2); c.lineTo(hx - dx * r2 + dy * 8 * d, hy - dy * r2 - dx * 8 * d);
+        c.moveTo(hx + dx * r2, hy + dy * r2); c.lineTo(hx + dx * r2 + dy * 8 * d, hy + dy * r2 - dx * 8 * d);
+      });
+      c.globalAlpha = 1;
+    }
+  }
+
+  // vizualizace páček (Mode 2)
+  const s = 54 * d, gap = 18 * d, by = h - 64 * d - s, bx1 = cx - gap / 2 - s, bx2 = cx + gap / 2;
+  const stick = (x0, sx, sy) => {
+    c.fillStyle = 'rgba(0,0,0,0.3)'; c.fillRect(x0, by, s, s);
+    c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 1 * d; c.strokeRect(x0, by, s, s);
+    c.beginPath(); c.moveTo(x0 + s / 2, by); c.lineTo(x0 + s / 2, by + s); c.moveTo(x0, by + s / 2); c.lineTo(x0 + s, by + s / 2);
+    c.strokeStyle = 'rgba(255,255,255,0.2)'; c.stroke();
+    c.fillStyle = '#fff';
+    c.beginPath(); c.arc(x0 + s / 2 + sx * s / 2, by + s / 2 - sy * s / 2, 4 * d, 0, Math.PI * 2); c.fill();
+  };
+  stick(bx1, inp.raw.yaw, inp.thr * 2 - 1);
+  stick(bx2, inp.raw.roll, inp.raw.pitch);
+}
+
+/* =====================================================================
+   NÁPOVĚDA + MENU NASTAVENÍ
+   ===================================================================== */
+const helpEl = $('help'), menuEl = $('menu');
+$('helpClose').addEventListener('click', () => { helpEl.hidden = true; });
+function toggleHelp() { helpEl.hidden = !helpEl.hidden; }
+function toggleMenu() { menuEl.hidden = !menuEl.hidden; if (!menuEl.hidden) buildMenu(); }
+
+const SLIDERS = [
+  ['tilt', 'Camera tilt (°)', -10, 60, 1],
+  ['fov', 'FOV horizontální (°)', 80, 120, 1],
+  ['rateRP', 'Rate pitch/roll (°/s)', 100, 900, 10],
+  ['rateY', 'Rate yaw (°/s)', 60, 600, 10],
+  ['expo', 'Expo', 0, 1, 0.01],
+  ['deadzone', 'Deadzone', 0, 0.2, 0.005],
+];
+const AXES = [['thr', 'Throttle'], ['yaw', 'Yaw'], ['pitch', 'Pitch'], ['roll', 'Roll']];
+
+function buildMenu() {
+  const gp = getGamepad();
+  let html = '<h2>Nastavení</h2>';
+  for (const [k, label, mn, mx, st] of SLIDERS)
+    html += `<div class="row"><label for="s_${k}">${label}</label><input type="range" id="s_${k}" min="${mn}" max="${mx}" step="${st}" value="${S[k]}"><output id="o_${k}">${S[k]}</output></div>`;
+  html += '<h3>Gamepad / vysílačka</h3>';
+  if (gp) {
+    const m = ensureMap(gp);
+    html += `<div style="font-size:12px;color:#9fb4c8;margin-bottom:6px">${gp.id.replace(/</g, '&lt;')} (mapping: ${gp.mapping || 'žádný'})</div>`;
+    for (const [k, label] of AXES) {
+      let opts = '';
+      for (let i = 0; i < Math.max(gp.axes.length, 4); i++) opts += `<option value="${i}" ${m[k].a === i ? 'selected' : ''}>Osa ${i}</option>`;
+      html += `<div class="map"><span>${label}</span><select data-ax="${k}">${opts}</select><label><input type="checkbox" data-inv="${k}" ${m[k].i ? 'checked' : ''}> Inv</label><span class="val" id="v_${k}">0.00</span></div>`;
+    }
+    html += `<div class="map" style="grid-template-columns:70px 1fr"><span>Plyn</span><select id="thrMode">
+      <option value="absolute" ${m.thrMode === 'absolute' ? 'selected' : ''}>Absolutní (vysílačka: dole = 0 %)</option>
+      <option value="center" ${m.thrMode === 'center' ? 'selected' : ''}>Středová (gamepad: střed = hover)</option></select></div>`;
+    html += '<div id="axes"></div>';
+    html += '<div class="btns"><button id="mapReset">Výchozí mapování</button></div>';
+  } else {
+    html += '<p style="margin:0;color:#ff8a8a">Žádný ovladač nenalezen. Připoj gamepad / vysílačku přes USB a pohni páčkou.</p>';
+  }
+  html += '<div class="btns"><button id="setReset">Výchozí nastavení</button><button id="menuClose">Zavřít (M)</button></div>';
+  menuEl.innerHTML = html;
+
+  for (const [k] of SLIDERS) {
+    const inp = $('s_' + k);
+    inp.addEventListener('input', () => {
+      S[k] = parseFloat(inp.value);
+      $('o_' + k).textContent = S[k];
+      applyCamera(); saveSettings();
+    });
+  }
+  menuEl.querySelectorAll('select[data-ax]').forEach(sel => sel.addEventListener('change', () => {
+    const g = getGamepad(); if (!g) return; ensureMap(g)[sel.dataset.ax].a = parseInt(sel.value, 10); saveSettings();
+  }));
+  menuEl.querySelectorAll('input[data-inv]').forEach(cb => cb.addEventListener('change', () => {
+    const g = getGamepad(); if (!g) return; ensureMap(g)[cb.dataset.inv].i = cb.checked; saveSettings();
+  }));
+  const tm = $('thrMode');
+  if (tm) tm.addEventListener('change', () => { const g = getGamepad(); if (!g) return; ensureMap(g).thrMode = tm.value; saveSettings(); });
+  const mr = $('mapReset');
+  if (mr) mr.addEventListener('click', () => { const g = getGamepad(); if (!g) return; S.maps[g.id] = defaultMap(g); saveSettings(); buildMenu(); });
+  $('setReset').addEventListener('click', () => {
+    const maps = S.maps; Object.assign(S, DEFAULTS, { maps }); applyCamera(); saveSettings(); buildMenu();
+  });
+  $('menuClose').addEventListener('click', () => { menuEl.hidden = true; });
+}
+function syncMenu() {
+  if (menuEl.hidden) return;
+  for (const [k] of SLIDERS) { const i = $('s_' + k); if (i && document.activeElement !== i) { i.value = S[k]; $('o_' + k).textContent = S[k]; } }
+}
+function updateMenuLive(inp) {
+  if (menuEl.hidden || !inp.gp) return;
+  for (const [k] of AXES) { const v = $('v_' + k); if (v) v.textContent = inp.raw[k].toFixed(2); }
+  const ax = $('axes');
+  if (ax) ax.textContent = 'Surové osy: ' + Array.from(inp.gp.axes, (v, i) => i + ':' + v.toFixed(2)).join('  ');
+}
+
+/* =====================================================================
+   HLAVNÍ SMYČKA
+   ===================================================================== */
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  applyCamera();
+  resizeHud();
+});
+
+resetDrone();
+let last = performance.now(), physAcc = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+  last = now;
+
+  const inp = readInput(dt);
+  physAcc += dt;
+  let impact = 0, steps = 0;
+  while (physAcc >= PHYS_DT && steps < 40) {
+    impact = Math.max(impact, physicsStep(PHYS_DT, inp));
+    physAcc -= PHYS_DT; steps++;
+  }
+  if (steps >= 40) physAcc = 0;
+
+  droneObj.position.copy(drone.pos);
+  droneObj.quaternion.copy(drone.q);
+
+  updateOSD(dt, inp, impact);
+  updateMenuLive(inp);
+  renderer.render(scene, cam);
+  drawHUD(inp);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
