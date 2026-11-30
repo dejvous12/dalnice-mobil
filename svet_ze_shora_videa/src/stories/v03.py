@@ -118,6 +118,13 @@ def ground(c, s):
             top(c, s)
 
 
+ROOF_X, ROOF_Y, ROOF_W, ROOF_H, ROOF_NX, ROOF_NY = 310, 690, 460, 380, 6, 5
+
+
+def roof_col(i, j, on=True):
+    return (PAL["win"] if (i + j) % 2 else "#ffb703") if on else ("#4a4e69" if (i + j) % 2 else "#565a7a")
+
+
 TREE_TOP = [(x, y) for x in range(80, 1100, 130) for y in range(300, 1700, 140)]
 
 
@@ -137,20 +144,21 @@ def top(c, s):
     rect(c, 640, 1090, 90, 70, "#36c5f0", r=10)
     rect(c, 300, 690, 480, 360, "#000000", 0.25, r=14)
     rq = s.ph("roofqr", 1.0)
-    x0, y0 = 310, 700
-    rect(c, x0, y0 - 10, 460, 380, "#4a4e69", r=12)
-    # střecha se přeskládá do QR
-    def mf(i, j, x, y, m):
-        d = (i + j) / 60
-        return rq < d
+    # střecha hotelu: dlaždice se postupně rozsvítí (pozornost na místo)
+    for i in range(ROOF_NY):
+        for j in range(ROOF_NX):
+            x, y = ROOF_X + j * ROOF_W / ROOF_NX, ROOF_Y + i * ROOF_H / ROOF_NY
+            on = rq > (i + j) / (ROOF_NX + ROOF_NY)
+            rect(c, x + 2, y + 2, ROOF_W / ROOF_NX - 4, ROOF_H / ROOF_NY - 4, roof_col(i, j, on), r=6)
     if rq > 0:
-        draw_qr(c, 540, 880, 300, module_fn=mf)
+        for k in range(2):
+            ph = ((s.since("roofqr") * 0.7 + k * 0.5) % 1)
+            rect(c, ROOF_X - 40 * ph, ROOF_Y - 40 * ph, ROOF_W + 80 * ph, ROOF_H + 80 * ph, PAL["win"], 0.8 * (1 - ph),
+                 r=12, stroke=8)
     # malá tečka = host s kufrem
     gx = lerp(540, 540, 0)
     circle(c, 540, 1500 - 300 * ease(s.ph("up", 2.0)), 16, PAL["guest"])
     circle(c, 562, 1500 - 300 * ease(s.ph("up", 2.0)), 9, PAL["case"])
-    qk = s.ph("roofqr", 0.5, 0.9)
-    qr_hud(c, 540, 880, 300, qk, s.since("roofqr") - 0.9)
 
 
 def top_zoom(c, s):
@@ -168,7 +176,11 @@ def scene_air(c, s):
 def reveal(c, s):
     lt = s.since("reveal")
     img = s.v.clip("rv", "v13").frame(lt)
-    t_flip(c, img, lt, 540, 820, 600, "#1f4f3f")
+    top_zoom(c, s)
+    # střecha v souřadnicích obrazovky (po dvojnásobném přiblížení)
+    x0, y0 = (ROOF_X - 540) * 2 + 540, (ROOF_Y - 880) * 2 + 1060
+    rect(c, x0, y0, ROOF_W * 2, ROOF_H * 2, "#1f4f3f")
+    t_tiles_flip(c, img, lt, x0, y0, ROOF_W * 2, ROOF_H * 2, ROOF_NX, ROOF_NY, lambda i, j: roof_col(i, j))
 
 
 def cta(c, s):
@@ -189,7 +201,7 @@ def build():
         Beat("up", "ground", 2.4, "Tak jsme vystoupali nad stromy.", hl={"nad", "stromy."},
              cap_y=470, sfx=[(0.0, "whoosh_up", 0.8)]),
         Beat("roofqr", "air", 2.2, "A z výšky bylo hned jasné, kde hotel je.", hl={"z", "výšky"}, cap_y=1450,
-             sfx=[(0.0, "fold", 0.5), (0.5, "pop", 0.5), (1.0, "scan", 0.6)]),
+             sfx=[(0.0, "fold", 0.5), (0.5, "pop", 0.5), (1.0, "ding", 0.5)]),
         Beat("qr", "air", 1.3, None, sfx=[(0.0, "riser", 0.6)]),
         Beat("reveal", "reveal", 2.4, "Tohle je ten pravý pohled.", hl={"pravý"},
              sfx=[(0.0, "impact", 0.8), (0.0, "glitch", 0.3)]),

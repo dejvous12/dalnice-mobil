@@ -126,22 +126,20 @@ def road(c, s):
             with tf(c, cx_ + 110, cy_ - 60, s=eback(clamp((t - s.v.starts["park"] - 1.2) / 0.3))):
                 circle(c, 0, 0, 46, "#ffffff")
                 text(c, "?!", 0, 20, 56, "#1b1b1b", name="black")
-    # QR vyroste ze stínu
+    # stín se zastaví a roztáhne přes celý obraz
     if qz > 0:
-        k = eback(qz, 1.2)
-        size = 620 * k
-        with tf(c, 540, 820, rot=(1 - qz) * 90):
-            rect(c, -size / 2, -size / 2, size, size, PAL["dark"], 0.55 * (1 - qz), r=40)
-        draw_qr(c, 540, 820, size, a=clamp(qz * 2))
-        qr_hud(c, 540, 820, 620, clamp((s.since("qr") - 0.7) / 0.4), s.since("qr") - 0.7)
+        k = ein(clamp((s.since("qr") - (s.dur("qr") - 0.85)) / 0.8))
+        w_, h_ = lerp(180, 2600, k), lerp(100, 3600, k)
+        with tf(c, 540, 820, rot=-90 * (1 - ease(qz))):
+            c.drawRoundRect(skia.Rect.MakeXYWH(-w_ / 2, -h_ / 2, w_, h_), 30 + 300 * k, 30 + 300 * k,
+                            P("#000000", lerp(0.5, 1.0, k), blur=6))
 
 
 def reveal(c, s):
     lt = s.since("reveal")
     img = s.v.clip("rv", "superjizda").frame(lt)
-    rect(c, 0, 0, W, H, PAL["grass"])
-    draw_qr(c, 540, 820, 620)
-    t_radial(c, img, lt, 540, 820)
+    rect(c, 0, 0, W, H, "#000000")
+    t_radial(c, img, lt, 540, 820, dur=0.7)
 
 
 def cta(c, s):
@@ -160,7 +158,7 @@ def build():
         Beat("chase", "road", 2.6, "Řidič šlápl na plyn. A stín zase zmizel.", hl={"zmizel."}, cap_y=1460,
              sfx=[(0.0, "car", 0.7), (0.6, "whoosh", 0.6), (1.4, "whoosh", 0.6)]),
         Beat("qr", "road", 2.4, "Až se zastavil a ukázal, kam se dívat.", hl={"dívat."}, cap_y=1460,
-             sfx=[(0.0, "fold", 0.6), (0.3, "pop", 0.7), (0.9, "scan", 0.6), (0.6, "riser", 0.5)]),
+             sfx=[(0.0, "swish", 0.6), (0.6, "whoosh_up", 0.6), (0.6, "riser", 0.5)]),
         Beat("reveal", "reveal", 2.2, "Shora. A v pohybu.", hl={"shora.", "pohybu."},
              sfx=[(0.0, "impact", 0.8), (0.0, "whoosh", 0.6)]),
         Beat("alley", "alley", 3.0, "Dron drží auto v záběru a letí s ním podél silnice.", hl={"letí"}),

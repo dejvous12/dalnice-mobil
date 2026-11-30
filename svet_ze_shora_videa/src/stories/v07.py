@@ -118,25 +118,25 @@ def build_scene(c, s):
         with tf(c, 200, lerp(-200, 1500, k), rot=-20):
             rect(c, -300, -18, 520, 36, PAL["yellow"], r=8)
     model(c, s, cx, cy, u)
-    # QR dílek přilétá (rovnou čelně kvůli čitelnosti)
+    # poslední kostka dosedne na vrchol, kamera se zvedne nad stavbu a obraz zaplní kostky
     tq = s.since("qr")
     if tq > 0:
-        z = ease(clamp((tq - 0.6) / 1.0))
-        kk = eback(clamp(tq / 0.6))
-        size = lerp(200, 620, z) * kk
-        cxq, cyq = lerp(760, 540, z), lerp(1250, 820, z)
-        rect(c, 0, 0, W, H, "#000000", 0.35 * z)
-        with tf(c, cxq, cyq, rot=lerp(25, 0, z)):
-            rect(c, -size / 2 - size * 0.09 + 10, -size / 2 - size * 0.09 + 16, size * 1.18, size * 1.18, "#000000", 0.3, r=size * 0.06)
-            rect(c, -size / 2 - size * 0.09, -size / 2 - size * 0.09, size * 1.18, size * 1.18, "#ffffff", r=size * 0.06)
-            draw_qr(c, 0, 0, size, quiet=False)
-        qr_hud(c, 540, 820, 620, clamp((tq - 1.6) / 0.3), tq - 1.6)
+        drop = 1 - eout(clamp(tq / 0.6))
+        box(c, 4, 4, 8.4 + 8 * drop, 2, 2, 1.2, PAL["red"], cx, cy, u)
+        k = ein(clamp((tq - 0.9) / (s.dur("qr") - 0.9)))
+        if k > 0:
+            with tf(c, 540, 820, s=lerp(0.15, 1.0, k)):
+                c.translate(-540, -820)
+                brick_grid(c, BRICK_COLS, a=clamp(k * 3))
+
+
+BRICK_COLS = [PAL["red"], PAL["yellow"], PAL["blue"], PAL["white"], PAL["red"], PAL["plate"]]
 
 
 def reveal(c, s):
     lt = s.since("reveal")
     img = s.v.clip("rv", "v18").frame(lt)
-    t_shatter_up(c, img, lt, 540, 820, 620, PAL["desk"])
+    t_bricks_up(c, img, lt, BRICK_COLS)
 
 
 def cta(c, s):
@@ -155,7 +155,7 @@ def build():
         Beat("table", "build", 2.4, "A celý areál byl najednou model na stole.", hl={"stole."},
              sfx=[(0.0, "whoosh", 0.6)]),
         Beat("qr", "build", 2.6, "Chyběl jen poslední dílek.", hl={"poslední"},
-             sfx=[(0.0, "brick", 0.8), (0.6, "whoosh", 0.5), (1.6, "scan", 0.6), (1.0, "riser", 0.5)]),
+             sfx=[(0.5, "brick", 0.9), (0.9, "whoosh_up", 0.6), (1.0, "riser", 0.5)]),
         Beat("reveal", "reveal", 2.4, "Takhle vypadá skutečný areál z výšky.", hl={"skutečný"},
              sfx=[(0.0, "brick", 0.7), (0.15, "brick", 0.6), (0.3, "impact", 0.7)]),
         Beat("solar", "solar", 2.6, "Přehled celého místa, poloha i okolí.", hl={"přehled"}),

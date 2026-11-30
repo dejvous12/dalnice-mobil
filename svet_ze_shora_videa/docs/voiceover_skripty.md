@@ -26,13 +26,13 @@ Hlas: Piper TTS, model `cs_CZ-jirka-medium` (lokální syntéza, dataset CC0). �
 - `05.97` Z řeky se stala modrá stuha.
 - `08.46` Z papíru byl najednou malý svět.
 - `11.38` Jedna značka ukazovala na nenápadné místo.
-- `14.85` Pak se značka otočila.
-- `17.45` Shora vypadá krajina úplně jinak.
-- `20.52` Cesty, pole, hranice pozemků. Souvislosti, které ze země neuvidíte.
-- `26.41` Pozemky, areály i krajina. Letecké focení a video z dronu.
-- `31.51` Máte místo, které stojí za to ukázat? Napište Světu ze shora.
+- `14.85` Tak jsme se na to místo podívali zblízka.
+- `17.99` A shora vypadá krajina úplně jinak.
+- `21.16` Cesty, pole, hranice pozemků. Souvislosti, které ze země neuvidíte.
+- `27.05` Pozemky, areály i krajina. Letecké focení a video z dronu.
+- `32.15` Máte místo, které stojí za to ukázat? Napište Světu ze shora.
 
-*68 slov, 36.8 s videa.* Alternativní hook (A/B): „Položil jsem na stůl mapu. Za tři sekundy z ní byl svět.“
+*73 slov, 37.4 s videa.* Alternativní hook (A/B): „Položil jsem na stůl mapu. Za tři sekundy z ní byl svět.“
 
 
 ## 03 — Hotel, který se schoval
@@ -75,12 +75,12 @@ Hlas: Piper TTS, model `cs_CZ-jirka-medium` (lokální syntéza, dataset CC0). �
 - `08.57` Telefon se zmenšoval. A dům jako by rostl.
 - `12.47` Tak to zkusil jinak. Nahoru.
 - `15.36` Shora se vešel celý dům i pozemek.
-- `20.27` Cvak. A je to.
-- `22.47` Letecké fotky budov, pozemků a areálů. Upravené, rovnou do inzerátu.
-- `28.77` Celek, který ze země nevyfotíte.
-- `31.49` Potřebujete ukázat nemovitost nebo pozemek? Letecké focení od 1 200 korun.
+- `19.77` Cvak. A je to.
+- `21.97` Letecké fotky budov, pozemků a areálů. Upravené, rovnou do inzerátu.
+- `28.27` Celek, který ze země nevyfotíte.
+- `30.99` Potřebujete ukázat nemovitost nebo pozemek? Letecké focení od 1 200 korun.
 
-*66 slov, 38.7 s videa.* Alternativní hook (A/B): „Couval tři kilometry. Dům se do fotky pořád nevešel.“
+*66 slov, 38.2 s videa.* Alternativní hook (A/B): „Couval tři kilometry. Dům se do fotky pořád nevešel.“
 
 
 ## 06 — Turista, který ztratil horizont
@@ -90,13 +90,13 @@ Hlas: Piper TTS, model `cs_CZ-jirka-medium` (lokální syntéza, dataset CC0). �
 - `06.31` Kompas ukazoval na všechny strany najednou.
 - `09.72` Tak rozložil větší mapu. A ještě větší.
 - `13.53` Až mapa začala vypadat jako krajina z ptačí perspektivy.
-- `18.00` A kompas konečně ukázal směr.
-- `20.60` Některá místa vypadají z výšky úplně jinak.
-- `24.49` Hory, lesy, údolí i mraky pod vámi.
-- `27.66` Krajina z ptačí perspektivy. Plynulé video z dronu.
-- `31.78` Některá místa vypadají z výšky úplně jinak. Napište a domluvte si natáčení.
+- `18.00` Až kompas ukázal směr. Nahoru.
+- `21.15` Některá místa vypadají z výšky úplně jinak.
+- `25.04` Hory, lesy, údolí i mraky pod vámi.
+- `28.21` Krajina z ptačí perspektivy. Plynulé video z dronu.
+- `32.33` Některá místa vypadají z výšky úplně jinak. Napište a domluvte si natáčení.
 
-*72 slov, 38.4 s videa.* Alternativní hook (A/B): „Otočil se a krajina za ním byla úplně jiná.“
+*72 slov, 39.0 s videa.* Alternativní hook (A/B): „Otočil se a krajina za ním byla úplně jiná.“
 
 
 ## 07 — Stavba, která roste jako ze stavebnice
@@ -136,13 +136,13 @@ Hlas: Piper TTS, model `cs_CZ-jirka-medium` (lokální syntéza, dataset CC0). �
 - `03.10` Figurka hodila šestkou.
 - `05.70` Jenže budovy se posunuly. A zpátky na start!
 - `09.69` Hrací plán se začal točit a skládat.
-- `13.04` Až z něj zbyl jediný obrazec.
-- `15.76` Na druhé straně bylo skutečné město.
-- `18.95` Bez pravidel. Jen z nového pohledu.
-- `22.14` Celé místo jako na dlani. Video a fotky z dronu.
-- `26.15` Podívejte se na své místo z úplně jiné perspektivy. Napište Světu ze shora.
+- `13.04` A pak se otočil jako karta.
+- `15.50` Na druhé straně bylo skutečné město.
+- `18.69` Bez pravidel. Jen z nového pohledu.
+- `21.89` Celé místo jako na dlani. Video a fotky z dronu.
+- `25.90` Podívejte se na své místo z úplně jiné perspektivy. Napište Světu ze shora.
 
-*66 slov, 32.2 s videa.* Alternativní hook (A/B): „Hodil šestkou. Město se pod ním posunulo.“
+*66 slov, 32.0 s videa.* Alternativní hook (A/B): „Hodil šestkou. Město se pod ním posunulo.“
 
 
 ## 10 — Kamera, která hledá nejlepší úhel
@@ -152,12 +152,12 @@ Hlas: Piper TTS, model `cs_CZ-jirka-medium` (lokální syntéza, dataset CC0). �
 - `04.40` Pak cedule.
 - `05.80` Roh budovy. A obří květina.
 - `08.50` Kamera se nakláněla, couvala, točila se...
-- `12.00` Až se na sloupu objevil malý čtvereček.
-- `15.37` Správný úhel se často najde až z výšky.
-- `18.91` Plynulé video. Rychlé průlety FPV.
-- `22.32` Sledování pohybu. Fotky i video.
-- `25.31` Vždycky z té nejlepší perspektivy.
-- `28.07` Každý záběr potřebuje správnou perspektivu. Napište a domluvte si natáčení.
+- `12.00` Tak se kamera zvedla nad všechno.
+- `14.61` Správný úhel se často najde až z výšky.
+- `18.15` Plynulé video. Rychlé průlety FPV.
+- `21.56` Sledování pohybu. Fotky i video.
+- `24.55` Vždycky z té nejlepší perspektivy.
+- `27.31` Každý záběr potřebuje správnou perspektivu. Napište a domluvte si natáčení.
 
-*60 slov, 34.8 s videa.* Alternativní hook (A/B): „Strom, cedule, roh domu a obří květina. Tenhle záběr nejde udělat.“
+*59 slov, 34.1 s videa.* Alternativní hook (A/B): „Strom, cedule, roh domu a obří květina. Tenhle záběr nejde udělat.“
 

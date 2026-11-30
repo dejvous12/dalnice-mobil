@@ -223,7 +223,7 @@ def build():
     scenes = {"ground": ground, "air": aerial, "reveal": reveal,
               "moto": footage("v17", 0.5, 0.5, chip_txt="Motorka do kopce"),
               "fpv": footage("v16", 0.45, 0.55, chip_txt="FPV za motorkou lesem"), "cta": cta}
-    meta = dict(reveal_beat="reveal", cta_beat="cta", thumb_t=0.6, thumb_title="MĚLO TO BÝT\nSRDCE?",
+    meta = dict(qr=True, reveal_beat="reveal", cta_beat="cta", thumb_t=0.6, thumb_title="MĚLO TO BÝT\nSRDCE?",
                 clips={"v12": "Vodní skútr", "v17": "Motorka do kopce", "v16": "FPV za motorkou lesem"},
                 alt_hook="Fotograf chtěl srdce. Shora to byla brambora.",
                 post="Hosté chtěli srdce. Shora to byla brambora. 🥔😅 Akce, sport a pohyb z perspektivy, kterou ze země nenatočíte – svetzeshora.cz",

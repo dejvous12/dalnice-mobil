@@ -101,7 +101,7 @@ def main():
         out = v.render(out_dir, preview)
         v2 = load(i)
         v2.plan()
-        qt, qa, qb = qr_check(v2)
+        qt, qa, qb = qr_check(v2) if v2.meta.get("qr") else (0, None, None)
         thumb(load(i))
         sheet = contact(v2, out)
         report[i] = dict(file=out, duration=round(v2.total, 2), qr_time=round(qt, 2), qr_full=qa, qr_half=qb,

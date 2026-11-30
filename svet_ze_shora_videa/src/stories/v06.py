@@ -137,21 +137,24 @@ def compass_qr(c, s):
         terrain_map(c, s, 1.0)
     qt = s.since("qr")
     drop = 1 - eout(clamp(qt / 0.5))
-    flip = clamp((qt - 0.5) / 0.5)
-    sx = abs(math.cos(flip * math.pi))
     with tf(c, 540, 820 - 900 * drop, s=1.0):
         circle(c, 10, 18, 420, "#000000", 0.3, blur=14)
         circle(c, 0, 0, 420, PAL["dark"])
         circle(c, 0, 0, 392, "#ffffff")
-        c.scale(max(sx, 0.02), 1)
-        if flip < 0.5:
-            for n in range(4):
-                with tf(c, 0, 0, rot=qt * 300 * (n + 1)):
-                    poly(c, [(0, -300), (30, 0), (0, 40), (-30, 0)], [PAL["red"], PAL["teal"], PAL["sand"], "#9b5de5"][n])
-        else:
-            draw_qr(c, 0, 0, 470, quiet=False)
-    if flip >= 1:
-        qr_hud(c, 540, 820, 470, clamp((qt - 1.0) / 0.4), qt - 1.0, url_y=1320)
+        # střelky se uklidní a zůstane jediná, která ukazuje vzhůru
+        settle = ease(clamp((qt - 0.5) / 1.2))
+        for n in range(4):
+            if n > 0 and settle > 0.6:
+                continue
+            spin = qt * 300 * (n + 1) * (1 - settle)
+            with tf(c, 0, 0, rot=spin, s=1 + 0.15 * settle * (n == 0)):
+                poly(c, [(0, -300), (30, 0), (0, 40), (-30, 0)], [PAL["red"], PAL["teal"], PAL["sand"], "#9b5de5"][n],
+                     1 - (0.6 * settle if n else 0))
+        circle(c, 0, 0, 26, PAL["dark"])
+        for d_, (dx, dy) in (("S", (0, -1)), ("J", (0, 1)), ("V", (1, 0)), ("Z", (-1, 0))):
+            text(c, d_, dx * 340, dy * 340 + 18, 52, PAL["dark"], name="black")
+        if settle > 0.95:
+            text(c, "↑", 0, -430, 90, PAL["red"], (qt - 1.6) / 0.3 if qt < 1.9 else 1, name="black")
 
 
 def reveal(c, s):
@@ -179,8 +182,8 @@ def build():
              sfx=[(0.0, "paper", 0.7), (0.55, "paper", 0.7), (1.1, "paper", 0.7), (1.65, "fold", 0.7)]),
         Beat("birds", "hike", 2.2, "Až mapa začala vypadat jako krajina z ptačí perspektivy.", hl={"ptačí"},
              sfx=[(0.0, "whoosh", 0.4)]),
-        Beat("qr", "qr", 2.6, "A kompas konečně ukázal směr.", hl={"směr."}, cap_y=1500,
-             sfx=[(0.0, "whoosh", 0.5), (0.5, "impact", 0.4), (0.7, "swish", 0.5), (1.3, "scan", 0.6), (0.8, "riser", 0.5)]),
+        Beat("qr", "qr", 2.6, "Až kompas ukázal směr. Nahoru.", hl={"nahoru."}, cap_y=1500,
+             sfx=[(0.0, "whoosh", 0.5), (0.5, "impact", 0.4), (0.7, "tick", 0.5), (1.0, "tick", 0.5), (1.6, "ding", 0.6), (0.8, "riser", 0.5)]),
         Beat("reveal", "reveal", 2.2, "Některá místa vypadají z výšky úplně jinak.", hl={"z", "výšky"},
              sfx=[(0.0, "whoosh_up", 0.8), (0.5, "impact", 0.5)]),
         Beat("mount", "mount", 2.6, "Hory, lesy, údolí i mraky pod vámi.", hl={"mraky"}),

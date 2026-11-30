@@ -248,7 +248,7 @@ def build():
         "village": footage("v19", 0.3, 0.75, chip_txt="Plynulý průlet"),
         "cta": cta,
     }
-    meta = dict(reveal_beat="reveal", cta_beat="cta", thumb_t=0.9, thumb_title="PROČ VŠICHNI\nUKAZUJÍ NAHORU?",
+    meta = dict(qr=True, reveal_beat="reveal", cta_beat="cta", thumb_t=0.9, thumb_title="PROČ VŠICHNI\nUKAZUJÍ NAHORU?",
                 clips={"v21_v": "Soumrak nad městem a dálnicí (vertikální verze)", "v01": "Město v noci",
                        "v19": "Průlet nad vesnicí"},
                 alt_hook="Celé město najednou ukazovalo do nebe. A nikdo nevěděl proč.",

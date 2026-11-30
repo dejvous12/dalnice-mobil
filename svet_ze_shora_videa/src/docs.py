@@ -13,23 +13,23 @@ STORY = {
     "01": "Animované městečko: všechny cedule se otočí k nebi, lidé (i pes) ukazují nahoru, na náměstí vyroste obří šipka. "
           "Mapa: auta jezdí nesmyslné kličky ke střeše s QR. QR moduly se rozpadnou na pixely skutečného záběru.",
     "02": "Papírová mapa na stole se sama skládá do 3D: silnice se zvednou, domy vyrostou, řeka se změní ve stuhu, "
-          "mapa je model na stole (hrnek = měřítko). Spadne značka, otočí se na QR, kamera se do něj ponoří.",
+          "mapa je model na stole (hrnek = měřítko). Spadne značka, kamera k ní najede a z její hlavičky se otevře okno do krajiny.",
     "03": "Hotel se schovává před hostem – za stromy, domy, kopec. Cedule se točí, host s kufrem chodí dokola. "
-          "Kamera vystoupá nad stromy, střecha se přeskládá na QR, moduly se otočí jako kartičky.",
+          "Kamera vystoupá nad stromy, střecha hotelu se rozsvítí a její dlaždice se otočí na skutečný záběr.",
     "04": "Pohled shora na alej: stín auta žije vlastním životem – předjede auto, zaparkuje, kam auto ještě nedojelo, "
-          "uteče po klikaté stopě. Zastaví se a promění v QR, radiální stíračka odhalí skutečné červené auto v aleji.",
+          "uteče po klikaté stopě. Zastaví se a roztáhne přes obraz, radiální stíračka odhalí skutečné červené auto v aleji.",
     "05": "Fotograf nedokáže vyfotit dům: na displeji jsou jen dveře. Couvá přes ulici, park, půl města, dům jako by rostl. "
-          "Pohled shora: celý dům i pozemek se vejdou; QR na cedulce na trávníku, spoušť foťáku = reálná fotka.",
+          "Pohled shora: celý dům i pozemek se vejdou, ostření a spoušť foťáku = reálná fotka.",
     "06": "Turistovi utíká horizont, krajina se mění při každém otočení, kompas ukazuje všude. Mapa roste přes celou obrazovku "
-          "a změní se v krajinu z ptačí perspektivy. Kompas dopadne a ciferník se otočí na QR, iris do záběru nad mraky.",
+          "a změní se v krajinu z ptačí perspektivy. Kompas dopadne, střelka ukáže nahoru, iris z ciferníku do záběru nad mraky.",
     "07": "Na prázdné podložce se samo staví z barevných kostek, přibude cesta, parkoviště, stromy. Oddálení: je to model na stole. "
-          "Poslední dílek = QR; kostičky QR odletí nahoru a pod nimi je skutečný areál.",
+          "Dosedne poslední kostka, obraz zaplní kostky shora a ty odletí – pod nimi je skutečný areál.",
     "08": "Svatební hosté mají vytvořit srdce. Ze země paráda, shora brambora. Přicházejí další hosté, tvar se mění, až z velké "
           "výšky tvoří funkční QR. Hosté-tečky se zvětší v okna do reálných záběrů akce.",
-    "09": "Město jako desková hra: kostka, figurka hodí šestkou a skončí na poli ZPÁTKY NA START. Plán se točí a skládá do obrazce "
-          "(QR). Deska se otočí jako karta a na rubu je skutečné město při soumraku.",
+    "09": "Město jako desková hra: kostka, figurka hodí šestkou a skončí na poli ZPÁTKY NA START. Plán se točí a skládá, "
+          "pak se otočí jako karta a na rubu je skutečné město při soumraku.",
     "10": "Hledáček kamery: záběr na rozhlednu pořád něco kazí – list, strom, cedule OBJÍŽĎKA, roh budovy, obří květina, náklon. "
-          "Na sloupu se objeví malá QR nálepka, kamera zaostří a QR se rozpixeluje do skutečného záběru z dronu.",
+          "Kamera se zvedne nad všechny překážky a obloha se rozpixeluje do skutečného záběru z dronu.",
 }
 
 
@@ -59,7 +59,7 @@ def main():
                       idea=STORY[i], accent=v.accent, music=v.music_style, reveal_at=round(v.starts[m["reveal_beat"]], 2),
                       cta_at=round(v.starts[m["cta_beat"]], 2), real_clips=m["clips"], thumbnail_title=m["thumb_title"],
                       alt_hook=m["alt_hook"], post=m["post"], hashtags=m["tags"], beats=beats, captions=caps,
-                      qr_target="https://svetzeshora.cz/")
+                      qr_target="https://svetzeshora.cz/" if m.get("qr") else None)
         md.append(f"\n## {i} — {v.title}\n")
         md.append(f"**Nápad:** {STORY[i]}\n")
         md.append(f"**Délka:** {v.total:.2f} s · **Zvrat/QR přechod:** {v.starts[m['reveal_beat']]:.2f} s · "

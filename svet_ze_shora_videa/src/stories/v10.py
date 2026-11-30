@@ -114,33 +114,22 @@ def vf_scene(c, s):
         z = 1 + (z - 1) * settle
     with tf(c, W / 2, H / 2, rot=rot, s=z):
         c.translate(-W / 2, -H / 2)
-        # kamera najede na QR nálepku na sloupu
-        with tf(c, lerp(900, 540, zq), lerp(1300, 820, zq), s=math.exp(math.log(5.4) * zq)):
-            c.translate(-900, -1300)
+        # kamera se zvedne: všechno, co překáželo, zůstane dole
+        rise = ein(clamp(tq / s.dur("qr"))) if tq > 0 else 0
+        rect(c, -300, -300, W + 600, H + 600, PAL["sky"])
+        with tf(c, 0, rise * 1900):
+            rect(c, -300, -2500, W + 600, 2600, PAL["sky"])
             landscape(c, s, pan)
-            # sloup lampy s malou QR nálepkou (objeví se v beatu qr)
-            if tq > 0:
-                k = eback(clamp(tq / 0.4))
-                rect(c, 893, 1050, 14, 700, "#6c757d")
-                circle(c, 900, 1040, 26, "#ffd166")
-                with tf(c, 900, 1300, s=k):
-                    rect(c, -66, -66, 132, 132, "#ffffff", r=8)
-                    draw_qr(c, 0, 0, 116, quiet=False)
             obstacles(c, s)
     viewfinder(c, t, 1.0, tilt_warn=tl > 0 and tq < 0)
     if tl > 0 and tq < 0:
         text(c, f"{rot:+.0f}°", 540, 880, 44, PAL["rec"], name="black")
     if tq > 0:
-        # ostření na QR
-        fk = clamp((tq - 0.3) / 0.4)
-        x, y = lerp(900, 540, zq), lerp(1300, 820, zq)
-        sz = lerp(260, 760, zq)
-        rect(c, x - sz / 2, y - sz / 2, sz, sz, PAL["ui"], fk, r=12, stroke=8)
-        if tq > 2.0:
-            text(c, "AF ✓", x, y - sz / 2 - 24, 44, PAL["ui"], name="black")
-            ua = clamp((tq - 2.0) / 0.3)
-            rect(c, 540 - 250, 1232, 500, 80, "#111111", ua, r=40)
-            text(c, "svetzeshora.cz", 540, 1290, 56, "#ffffff", ua)
+        # ukazatel stoupání
+        k = clamp(tq / 0.3)
+        for n in range(3):
+            y = 1150 - ((tq * 1.6 + n / 3) % 1) * 300
+            text(c, "↑", 540, y, 110, PAL["ui"], k * 0.9, name="black")
 
 
 def pixelate(c, img, res):
@@ -162,15 +151,14 @@ def reveal(c, s):
     lt = s.since("reveal")
     img = s.v.clip("rv", "v07").frame(lt)
     if lt < 0.35:
-        # QR přes celou obrazovku -> stejné rozlišení jako mozaika
-        rect(c, 0, 0, W, H, "#ffffff")
-        draw_qr(c, 540, 820, lerp(760, 1400, ein(lt / 0.35)), quiet=False)
+        # obloha se rozpadne na hrubé pixely skutečného záběru
+        rect(c, 0, 0, W, H, PAL["sky"])
         c.saveLayerAlpha(None, int(255 * clamp(lt / 0.35)))
-        pixelate(c, img, 25)
+        pixelate(c, img, 12)
         c.restore()
     elif lt < 1.4:
         k = (lt - 0.35) / 1.05
-        res = 25 * (2 ** (k * 5.5))
+        res = 12 * (2 ** (k * 6.0))
         if res > 700:
             draw_cover(c, img, zoom=1.1, grade=grade_filter())
         else:
@@ -199,8 +187,8 @@ def build():
              sfx=[(0.0, "whoosh", 0.6), (0.9, "boing", 0.7)]),
         Beat("tilt", "vf", 2.4, "Kamera se nakláněla, couvala, točila se...", hl={"točila"}, cap_y=1450,
              sfx=[(0.0, "swish", 0.5), (0.7, "swish", 0.5), (1.4, "swish", 0.5), (1.9, "beep", 0.5)]),
-        Beat("qr", "vf", 2.8, "Až se na sloupu objevil malý čtvereček.", hl={"čtvereček."}, cap_y=1450,
-             sfx=[(0.0, "pop", 0.7), (0.4, "beep", 0.6), (0.9, "whoosh", 0.5), (2.0, "ding", 0.5), (1.4, "riser", 0.5)]),
+        Beat("qr", "vf", 2.0, "Tak se kamera zvedla nad všechno.", hl={"nad", "všechno."}, cap_y=1450,
+             sfx=[(0.0, "whoosh_up", 0.8), (0.3, "riser", 0.5)]),
         Beat("reveal", "reveal", 2.4, "Správný úhel se často najde až z výšky.", hl={"z", "výšky."},
              sfx=[(0.0, "glitch", 0.5), (0.3, "impact", 0.7)]),
         Beat("fpv", "fpv", 2.2, "Plynulé video. Rychlé průlety FPV.", hl={"fpv."}, sfx=[(0.0, "whoosh", 0.5)]),

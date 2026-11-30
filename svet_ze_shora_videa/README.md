@@ -1,27 +1,28 @@
 # Svět ze shora — 10 krátkých vertikálních videí
 
 Deset hotových videí (9:16, česky, s hlasem, hudbou, zvukovými efekty a titulky). Každé začíná animovaným
-absurdním příběhem, pokračuje přes **funkční QR kód na https://svetzeshora.cz/** a přechází do
-**skutečných záběrů z galerie svetzeshora.cz**. Končí logem, webem a jednou výzvou.
+absurdním příběhem a vizuálním přechodem, který vychází z daného příběhu, přejde do **skutečných záběrů
+z galerie svetzeshora.cz**. Končí logem, webem a jednou výzvou. QR kód (funkční, na https://svetzeshora.cz/)
+je jen ve dvou videích, kde je přímo součástí pointy: **01** a **08**.
 
 > Videa nejsou nikde zveřejněná. Neodesílal jsem je na žádnou službu.
 
 ## Výstupy
 
-| # | Soubor (`final/`) | Délka | QR → reálný záběr | Nápad / hook |
+| # | Soubor (`final/`) | Délka | Přechod do reálného záběru | Nápad / hook a přechod |
 |---|---|---|---|---|
 | 01 | `01_mesto_otocene_vzhuru.mp4` | 38,5 s | 17,2 s | Všechny cedule ve městě ukazují nahoru, pak i lidé a obří šipka. Cesty vedou ke střeše s QR. |
-| 02 | `02_mapa_ktera_oziva.mp4` | 36,8 s | 17,5 s | Papírová mapa se sama skládá do 3D světa, značka se otočí na QR, kamera se do něj ponoří. |
-| 03 | `03_hotel_ktery_se_schoval.mp4` | 36,8 s | 19,8 s | Hotel se schovává před hostem s kufrem. Shora je vidět, kde je, střecha se změní v QR. |
-| 04 | `04_auto_a_stin.mp4` | 34,3 s | 16,0 s | Stín auta předjede auto a zaparkuje, kam auto ještě nedojelo. Promění se v QR a pak v reálné červené auto v aleji. |
-| 05 | `05_dum_mimo_fotku.mp4` | 38,7 s | 20,3 s | Do fotky se vejdou jen dveře. Couvá přes půl města, dům jako by rostl. Shora se celý vejde. |
-| 06 | `06_turista_bez_horizontu.mp4` | 38,4 s | 20,6 s | Turistovi utíká horizont, kompas ukazuje všude a mapa roste. Kompas se otočí na QR. |
-| 07 | `07_stavba_z_legaa.mp4` | 32,4 s | 16,7 s | Areál se sám staví z kostek, je to model na stole. Poslední dílek je QR, kostičky odletí. |
+| 02 | `02_mapa_ktera_oziva.mp4` | 37,4 s | 18,0 s | Papírová mapa se sama skládá do 3D světa. Kamera najede ke značce a z její hlavičky se otevře okno do skutečné krajiny. |
+| 03 | `03_hotel_ktery_se_schoval.mp4` | 36,8 s | 19,8 s | Hotel se schovává před hostem s kufrem. Shora se jeho střecha rozsvítí a dlaždice se otočí na skutečný hotel. |
+| 04 | `04_auto_a_stin.mp4` | 34,3 s | 16,0 s | Stín auta předjede auto a zaparkuje, kam auto ještě nedojelo. Pak se roztáhne přes obraz a z něj se otevře reálné červené auto v aleji. |
+| 05 | `05_dum_mimo_fotku.mp4` | 38,2 s | 19,8 s | Do fotky se vejdou jen dveře. Couvá přes půl města, dům jako by rostl. Shora se celý vejde a cvakne spoušť. |
+| 06 | `06_turista_bez_horizontu.mp4` | 39,0 s | 21,2 s | Turistovi utíká horizont, kompas ukazuje všude a mapa roste. Střelka nakonec ukáže nahoru a z ciferníku je pohled nad mraky. |
+| 07 | `07_stavba_z_legaa.mp4` | 32,4 s | 16,7 s | Areál se sám staví z kostek, je to model na stole. Dosedne poslední kostka, obraz zaplní kostky a ty odletí ze skutečného areálu. |
 | 08 | `08_akce_z_vysky.mp4` | 34,4 s | 17,1 s | Hosté mají tvořit srdce, shora je to brambora. Z dost velké výšky tvoří QR kód. |
-| 09 | `09_mesto_jako_hra.mp4` | 32,2 s | 15,8 s | Město jako desková hra: šestka, pak „zpátky na start“. Plán se složí do QR a otočí jako karta. |
-| 10 | `10_hledani_spravneho_uhlu.mp4` | 34,8 s | 15,4 s | Záběr kazí list, strom, cedule, roh budovy a obří květina. Malá QR nálepka se rozpixeluje do záběru z dronu. |
+| 09 | `09_mesto_jako_hra.mp4` | 32,0 s | 15,5 s | Město jako desková hra: šestka, pak „zpátky na start“. Plán se složí a otočí jako karta, na rubu je skutečné město. |
+| 10 | `10_hledani_spravneho_uhlu.mp4` | 34,1 s | 14,6 s | Záběr kazí list, strom, cedule, roh budovy a obří květina. Kamera se zvedne nad všechno a obloha se rozpixeluje do záběru z dronu. |
 
-QR kód se v každém videu objeví 2–4 s před uvedeným časem přechodu (kolem 12–18 s).
+Přechod začíná 2–4 s před uvedeným časem (kolem 12–18 s). V 01 a 08 je jeho součástí QR kód.
 
 Další soubory:
 
@@ -88,13 +89,13 @@ stačí v `src/stories/v08.py` vyměnit název klipu.
 ## Kontrola kvality (hodnocení 1–5 podle skutečně vyrenderovaných snímků)
 
 Kritéria: 1 síla prvního snímku · 2 zvědavost v 1. s · 3 stupňování do 10 s · 4 originalita · 5 srozumitelnost ·
-6 síla zvratu · 7 plynulost QR přechodu · 8 vhodnost reálných záběrů · 9 čitelnost titulků · 10 kvalita hlasu ·
+6 síla zvratu · 7 plynulost přechodu do reálného záběru · 8 vhodnost reálných záběrů · 9 čitelnost titulků · 10 kvalita hlasu ·
 11 srozumitelnost nabídky · 12 technická kvalita
 
 | # | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Poznámka |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 01 | 4 | 4 | 5 | 4 | 5 | 4 | 5 | 4 | 5 | 3 | 4 | 5 | Pixelový přechod z QR funguje velmi dobře. |
-| 02 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 3 | 4 | 5 | Ponoření do QR je krátké. |
+| 02 | 4 | 4 | 4 | 4 | 4 | 4 | 5 | 4 | 5 | 3 | 4 | 5 | Okno z hlavičky značky do krajiny. |
 | 03 | 4 | 4 | 4 | 5 | 4 | 4 | 5 | 4 | 5 | 3 | 4 | 5 | Zvrat přichází později (19,8 s). |
 | 04 | 4 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 3 | 5 | 5 | Animované červené auto navazuje na reálné červené auto. |
 | 05 | 5 | 5 | 4 | 4 | 5 | 4 | 4 | 5 | 5 | 3 | 5 | 5 | Zvrat přichází později (20,3 s). |
@@ -108,7 +109,7 @@ Kritéria: 1 síla prvního snímku · 2 zvědavost v 1. s · 3 stupňování do
 
 - 04: radiální přechod na konci znovu ukázal QR místo záběru
 - 07: chyba mixu kvůli délce o jeden vzorek
-- 10: náklon kamery zůstával i během zaostření na QR
+- 10: náklon kamery zůstával i během závěrečného pohybu kamery
 - první titulek nebyl vidět v prvním snímku
 - titulky se dělily za předložkou nebo uprostřed názvu „Svět ze shora“
 - příliš malé scény (03, 05, 08)
@@ -126,15 +127,14 @@ Kritéria: 1 síla prvního snímku · 2 zvědavost v 1. s · 3 stupňování do
 - všech 10 MP4 je H.264 High, 1080×1920, 30 fps, yuv420p, progresivní, s faststart
 - zvuk AAC 48 kHz stereo
 - integrovaná hlasitost −14,0 LUFS, špička do −1,6 dBFS
-- 0 chyb dekódování a 0 černých úseků (blackdetect)
+- 0 chyb dekódování; žádné nechtěné černé úseky (blackdetect našel jen záměrnou 0,2 s tmu ve videu 04, kde stín zakryje obraz těsně před odhalením)
 
-**QR kódy:** každý je skutečný QR na `https://svetzeshora.cz/` a OpenCV ho přečetl z vyrenderovaného snímku každého videa
-(v plném nebo polovičním rozlišení, viz `docs/qr_a_render_report.json`). Na obrazovce je vždy 1,5–3 s spolu s čitelnou
-adresou webu. Skenování mobilem z jiného displeje jsem fyzicky nezkoušel.
+**QR kódy (jen 01 a 08):** jde o skutečné QR kódy na `https://svetzeshora.cz/`. OpenCV je přečetl z vyrenderovaných snímků
+(viz `docs/qr_a_render_report.json`). Na obrazovce jsou 1,5–3 s spolu s čitelnou adresou webu. Skenování mobilem z jiného displeje jsem fyzicky nezkoušel.
 
 ## Omezení, která přiznávám
 
-- **Referenční video nebylo přiložené.** Dostal jsem jen textový prompt. Strukturu (hook → stupňování → QR přechod →
+- **Referenční video nebylo přiložené.** Dostal jsem jen textový prompt. Strukturu (hook → stupňování → přechod →
   reálné záběry → CTA) a časování jsem převzal z jeho popisu, ne z vlastní analýzy snímků. Pokud ho pošlete, rozeberu ho.
 - **Výřez 9:16:** galerie má většinou klipy 1280×720 na šířku. Vertikální výřez je proto ~2,7× zvětšený a o něco měkčí.
   Klipy `gt4rs`, `superjizda` (1920×1080) a `v21_v` (vertikální) jsou ostřejší. Pro ostrou kampaň doporučuji dodat originály
@@ -156,7 +156,7 @@ python3 stills.py 05 18                # mřížka snímků bez renderu: build/g
 python3 docs.py                        # přegeneruje manifest, storyboardy a scénáře
 ```
 
-Render pro každé video vytvoří MP4, SRT, náhled, kontaktní arch, zvukové stopy a test QR.
+Render pro každé video vytvoří MP4, SRT, náhled, kontaktní arch a zvukové stopy (u 01 a 08 také test čitelnosti QR).
 
 **Jak upravit text nebo hlas:** text voiceoveru je u každého beatu v `src/stories/vXX.py`. Délka beatu se počítá z délky
 skutečně namluvené věty, takže obraz, titulky, efekty i hudba se po změně textu posunou samy. Lidskou nahrávku lze zapojit
@@ -165,7 +165,7 @@ skutečně namluvené věty, takže obraz, titulky, efekty i hudba se po změně
 **Struktura zdrojového projektu:**
 
 - `engine.py`: časová osa, titulky, QR, čtení klipů, logo a CTA, syntéza efektů a hudby, mix a export
-- `transitions.py`: 7 různých přechodů z QR do reálného záběru
+- `transitions.py`: přechody do reálného záběru (iris, otáčení dlaždic, radiální stíračka, odlétající kostky, otočení karty, spoušť, pixelace)
 - `props.py`: vektorové rekvizity
 - `stories/v01.py` … `v10.py`: jednotlivé příběhy
 

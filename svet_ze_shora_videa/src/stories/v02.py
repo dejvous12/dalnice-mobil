@@ -101,7 +101,7 @@ def map_scene(c, s):
     t = s.t
     zoom_out = ease(s.ph("mini", 1.6))
     pin_in = ease(s.ph("pin", 1.4, 0.4))
-    z = lerp(1.18, 0.82, zoom_out) * lerp(1, 1.9, pin_in)
+    z = lerp(1.18, 0.82, zoom_out) * lerp(1, 1.9, pin_in) * lerp(1, 1.7, ease(s.ph("qr", 2.2)))
     fx, fy = lerp(540, PIN[0], pin_in), lerp(940, PIN[1] - 60, pin_in)
     bg(c, PAL["desk"])
     with tf(c, W / 2, H / 2 - 40, s=z, rot=lerp(-3, 2, zoom_out)):
@@ -126,27 +126,22 @@ def map_scene(c, s):
         if pt > 0:
             drop = 1 - eout(clamp(pt / 0.45))
             bounce = abs(math.sin(clamp((pt - 0.45) / 0.4) * math.pi)) * 30 * (pt < 0.85)
-            flip = s.ph("qr", 0.5)
-            sxp = abs(math.cos(flip * math.pi)) if flip < 0.5 else 0
-            if flip < 0.5:
-                with tf(c, PIN[0], PIN[1] - 900 * drop - bounce, s=1, sy=1):
-                    c.scale(max(sxp, 0.02), 1)
-                    pin(c, 0, 0, 1.4, PAL["red"])
-                circle(c, PIN[0], PIN[1] + 6, 26 * (1 - drop), "#000000", 0.25)
-    # QR vyroste z hlavičky značky
-    qt = s.since("qr")
-    if qt > 0.25:
-        k = eback(clamp((qt - 0.25) / 0.6), 1.3)
-        size = 640 * k
-        draw_qr(c, 540, 820, size)
-        qr_hud(c, 540, 820, 640, clamp((qt - 0.8) / 0.4), qt - 0.8, url_col="#ffffff")
+            # kamera se k místu přiblíží, kolem značky pulzují kruhy
+            qt = s.since("qr")
+            if qt > 0:
+                for k in range(3):
+                    ph = (qt * 0.9 + k / 3) % 1
+                    circle(c, PIN[0], PIN[1], 30 + 150 * ph, PAL["red"], 0.7 * (1 - ph), stroke=6)
+            with tf(c, PIN[0], PIN[1] - 900 * drop - bounce):
+                pin(c, 0, 0, 1.4, PAL["red"])
+            circle(c, PIN[0], PIN[1] + 6, 26 * (1 - drop), "#000000", 0.25)
 
 
 def reveal(c, s):
     lt = s.since("reveal")
     img = s.v.clip("rv", "v03").frame(lt)
-    bg(c, PAL["desk"])
-    t_dive(c, img, lt, 540, 820, 640, bgcol=PAL["desk"])
+    map_scene(c, s)
+    t_iris(c, img, lt, 540, 811, 30, dur=1.1, ring=PAL["red"])
 
 
 def cta(c, s):
@@ -166,9 +161,9 @@ def build():
              sfx=[(0.0, "whoosh", 0.5)]),
         Beat("pin", "map", 2.6, "Jedna značka ukazovala na nenápadné místo.",
              hl={"nenápadné"}, sfx=[(0.0, "whoosh", 0.4), (0.45, "boing", 0.6)]),
-        Beat("qr", "map", vo="Pak se značka otočila.", hl={"otočila."}, cap_y=1420, dur=2.6,
-             sfx=[(0.0, "swish", 0.6), (0.3, "pop", 0.7), (0.9, "scan", 0.6), (0.6, "riser", 0.6)]),
-        Beat("reveal", "reveal", 2.4, "Shora vypadá krajina úplně jinak.", hl={"shora"},
+        Beat("qr", "map", vo="Tak jsme se na to místo podívali zblízka.", hl={"zblízka."}, cap_y=1420, dur=2.4,
+             sfx=[(0.0, "whoosh", 0.5), (0.3, "ding", 0.5), (0.6, "riser", 0.6)]),
+        Beat("reveal", "reveal", 2.4, "A shora vypadá krajina úplně jinak.", hl={"shora"},
              sfx=[(0.0, "whoosh_up", 0.6), (0.8, "impact", 0.8)]),
         Beat("fields", "fields", 3.0, "Cesty, pole, hranice pozemků. Souvislosti, které ze země neuvidíte.",
              hl={"neuvidíte."}),

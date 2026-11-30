@@ -159,3 +159,56 @@ def t_shutter(c, img, lt, grade=None):
         draw_cover(c, img, zoom=1.1, grade=grade or grade_filter())
     if lt < 0.4:
         rect(c, 0, 0, W, H, "#ffffff", 1 - (lt - 0.12) / 0.28)
+
+
+def t_tiles_flip(c, img, lt, x0, y0, w, h, nx, ny, col_fn, grade=None):
+    """Mřížka dlaždic (např. střecha) se otočí jako kartičky; z rubu je skutečný záběr.
+    Pozadí kreslí volající; po otočení se záběr rozlije přes celý obraz."""
+    mw, mh = w / nx, h / ny
+    full = ease(clamp((lt - 0.75) / 0.5))
+    for i in range(ny):
+        for j in range(nx):
+            d = (i + j) / (nx + ny)
+            ph = clamp((lt - d * 0.55) / 0.35)
+            sx = abs(math.cos(ph * math.pi))
+            x, y = x0 + j * mw, y0 + i * mh
+            if ph < 0.5:
+                rect(c, x + mw * (1 - sx) / 2 + 2, y + 2, mw * sx - 4, mh - 4, col_fn(i, j), r=6)
+            else:
+                c.save()
+                c.clipRect(skia.Rect.MakeXYWH(x + mw * (1 - sx) / 2, y, mw * sx + 0.6, mh + 0.6))
+                draw_cover(c, img, zoom=1.1, grade=grade or grade_filter())
+                c.restore()
+    if full > 0:
+        draw_cover(c, img, zoom=1.1, a=full, grade=grade or grade_filter())
+
+
+def brick_grid(c, cols, a=1.0, seed=3, nx=8):
+    """Celá obrazovka pokrytá kostkami ze shora (s výstupky)."""
+    u = W / nx
+    ny = int(math.ceil(H / u))
+    for i in range(ny):
+        for j in range(nx):
+            col = cols[(i * 7 + j * 3 + seed) % len(cols)]
+            rect(c, j * u + 2, i * u + 2, u - 4, u - 4, col, a, r=8)
+            circle(c, j * u + u / 2 + 3, i * u + u / 2 + 5, u * 0.28, "#000000", 0.18 * a)
+            circle(c, j * u + u / 2, i * u + u / 2, u * 0.28, col, a)
+            circle(c, j * u + u / 2 - 6, i * u + u / 2 - 6, u * 0.12, "#ffffff", 0.25 * a)
+
+
+def t_bricks_up(c, img, lt, cols, grade=None, nx=8):
+    """Kostky ze shora odletí nahoru a odkryjí skutečný záběr."""
+    draw_cover(c, img, zoom=1.1, grade=grade or grade_filter())
+    u = W / nx
+    ny = int(math.ceil(H / u))
+    for i in range(ny):
+        for j in range(nx):
+            d = math.hypot(i - ny / 2, (j - nx / 2) * 1.6) / ny
+            ph = clamp((lt - d * 0.9) / 0.55)
+            if ph >= 1:
+                continue
+            col = cols[(i * 7 + j * 3 + 3) % len(cols)]
+            x, y = j * u, i * u - ein(ph) * 1500
+            with tf(c, x + u / 2, y + u / 2, rot=ph * 140 * (1 if (i + j) % 2 else -1), s=1 + 0.4 * ph):
+                rect(c, -u / 2 + 2, -u / 2 + 2, u - 4, u - 4, col, r=8)
+                circle(c, 0, 0, u * 0.28, "#ffffff", 0.2)

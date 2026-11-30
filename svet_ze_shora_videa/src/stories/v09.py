@@ -129,6 +129,20 @@ def game(c, s):
         rot = 90 * ease(clamp(tf_ / 1.4))
         fold = clamp((tf_ - 0.8) / 1.2)
     sc = 1.0 - 0.25 * ease(clamp(tf_ / 1.4)) if tf_ > 0 else 1.0
+    tq = s.since("qr")
+    if tq > 0:
+        back = ease(clamp(tq / 1.0))
+        rot = 90 * (1 - back)
+        fold = (1 - back)
+        sc = lerp(0.75, 1.0, back)
+        with tf(c, 540, BY + NR * T / 2, rot=rot, s=sc):
+            c.translate(-540, -(BY + NR * T / 2))
+            cxm, cym = 540, BY + NR * T / 2
+            k = ease(fold)
+            with tf(c, cxm, cym, s=1 - 0.5 * k):
+                c.translate(-cxm, -cym)
+                board(c, s, 0, 1.0)
+        return
     with tf(c, 540, BY + NR * T / 2, rot=rot, s=sc):
         c.translate(-540, -(BY + NR * T / 2))
         # skládání: čtyři kvadranty se stáhnou ke středu
@@ -165,17 +179,11 @@ def game(c, s):
         with tf(c, 540, 600, s=eback(clamp((ts - 1.0) / 0.3))):
             rect(c, -330, -80, 660, 120, PAL["red"], r=30)
             text(c, "ZPÁTKY NA START!", 0, 2, 56, "#ffffff", name="black")
-    # obrazec = QR
-    tq = s.since("qr")
-    if tq > 0:
-        k = eback(clamp(tq / 0.7))
-        draw_qr(c, 540, 820, 620 * k, dark=PAL["ink"])
-        qr_hud(c, 540, 820, 620, clamp((tq - 0.8) / 0.4), tq - 0.8)
 
 
 def front(c, s):
     bg(c, PAL["table"])
-    draw_qr(c, 540, 820, 620, dark=PAL["ink"])
+    board(c, s, 0, 1.0)
 
 
 def reveal(c, s):
@@ -199,8 +207,8 @@ def build():
              sfx=[(0.0, "swish", 0.6), (1.0, "boing", 0.7), (1.3, "whoosh", 0.5)]),
         Beat("fold", "game", 2.4, "Hrací plán se začal točit a skládat.", hl={"skládat."}, cap_y=275,
              sfx=[(0.0, "whoosh", 0.5), (0.8, "fold", 0.7), (1.3, "fold", 0.7)]),
-        Beat("qr", "game", 2.4, "Až z něj zbyl jediný obrazec.", hl={"obrazec."}, cap_y=1500,
-             sfx=[(0.0, "pop", 0.7), (0.8, "scan", 0.6), (0.6, "riser", 0.5)]),
+        Beat("qr", "game", 2.0, "A pak se otočil jako karta.", hl={"karta."}, cap_y=275,
+             sfx=[(0.0, "fold", 0.6), (0.9, "pop", 0.6), (0.6, "riser", 0.5)]),
         Beat("reveal", "reveal", 2.2, "Na druhé straně bylo skutečné město.", hl={"skutečné"},
              sfx=[(0.0, "swish", 0.8), (0.45, "impact", 0.7)]),
         Beat("city", "city", 2.6, "Bez pravidel. Jen z nového pohledu.", hl={"nového"}),

@@ -6,60 +6,43 @@
   "qr_full": "",
   "qr_half": "https://svetzeshora.cz/",
   "render_s": 114.3,
-  "contact": "contact_sheets/01_mesto_otocene_vzhuru_contact.jpg"
+  "contact": "contact_sheets/01_mesto_otocene_vzhuru_contact.jpg",
+  "qr": true
  },
  "02": {
   "file": "final/02_mapa_ktera_oziva.mp4",
-  "duration": 36.75,
-  "qr_time": 17.05,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "",
-  "render_s": 99.7,
+  "duration": 37.39,
+  "qr": null,
   "contact": "contact_sheets/02_mapa_ktera_oziva_contact.jpg"
  },
  "03": {
   "file": "final/03_hotel_ktery_se_schoval.mp4",
   "duration": 36.84,
-  "qr_time": 19.37,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 86.1,
+  "qr": null,
   "contact": "contact_sheets/03_hotel_ktery_se_schoval_contact.jpg"
  },
  "04": {
   "file": "final/04_auto_a_stin.mp4",
   "duration": 34.31,
-  "qr_time": 15.63,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 90.9,
+  "qr": null,
   "contact": "contact_sheets/04_auto_a_stin_contact.jpg"
  },
  "05": {
   "file": "final/05_dum_mimo_fotku.mp4",
-  "duration": 38.71,
-  "qr_time": 19.87,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 86.2,
+  "duration": 38.21,
+  "qr": null,
   "contact": "contact_sheets/05_dum_mimo_fotku_contact.jpg"
  },
  "06": {
   "file": "final/06_turista_bez_horizontu.mp4",
-  "duration": 38.44,
-  "qr_time": 20.2,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 92.8,
+  "duration": 38.99,
+  "qr": null,
   "contact": "contact_sheets/06_turista_bez_horizontu_contact.jpg"
  },
  "07": {
   "file": "final/07_stavba_z_legaa.mp4",
   "duration": 32.39,
-  "qr_time": 16.27,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 80.3,
+  "qr": null,
   "contact": "contact_sheets/07_stavba_z_legaa_contact.jpg"
  },
  "08": {
@@ -69,24 +52,19 @@
   "qr_full": "https://svetzeshora.cz/",
   "qr_half": "https://svetzeshora.cz/",
   "render_s": 81.8,
-  "contact": "contact_sheets/08_akce_z_vysky_contact.jpg"
+  "contact": "contact_sheets/08_akce_z_vysky_contact.jpg",
+  "qr": true
  },
  "09": {
   "file": "final/09_mesto_jako_hra.mp4",
-  "duration": 32.22,
-  "qr_time": 15.36,
-  "qr_full": "https://svetzeshora.cz/",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 59.7,
+  "duration": 31.96,
+  "qr": null,
   "contact": "contact_sheets/09_mesto_jako_hra_contact.jpg"
  },
  "10": {
   "file": "final/10_hledani_spravneho_uhlu.mp4",
-  "duration": 34.83,
-  "qr_time": 14.97,
-  "qr_full": "",
-  "qr_half": "https://svetzeshora.cz/",
-  "render_s": 73.0,
+  "duration": 34.07,
+  "qr": null,
   "contact": "contact_sheets/10_hledani_spravneho_uhlu_contact.jpg"
  }
 }

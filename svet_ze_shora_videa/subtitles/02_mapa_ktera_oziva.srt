@@ -47,30 +47,42 @@ Jedna značka ukazovala
 na nenápadné místo.
 
 13
-00:00:14,862 --> 00:00:16,613
-Pak se značka otočila.
+00:00:14,862 --> 00:00:15,457
+Tak jsme
 
 14
-00:00:17,462 --> 00:00:20,533
-Shora vypadá krajina úplně jinak.
+00:00:15,457 --> 00:00:16,499
+se na to místo
 
 15
-00:00:20,533 --> 00:00:21,575
-Cesty, pole,
+00:00:16,499 --> 00:00:18,003
+podívali zblízka.
 
 16
-00:00:21,575 --> 00:00:24,094
-hranice pozemků. Souvislosti,
+00:00:18,003 --> 00:00:19,209
+A shora vypadá
 
 17
-00:00:24,094 --> 00:00:26,419
-které ze země neuvidíte.
+00:00:19,209 --> 00:00:21,173
+krajina úplně jinak.
 
 18
-00:00:26,419 --> 00:00:28,636
-Pozemky, areály i krajina.
+00:00:21,173 --> 00:00:22,215
+Cesty, pole,
 
 19
-00:00:28,636 --> 00:00:31,329
+00:00:22,215 --> 00:00:24,734
+hranice pozemků. Souvislosti,
+
+20
+00:00:24,734 --> 00:00:27,059
+které ze země neuvidíte.
+
+21
+00:00:27,059 --> 00:00:29,276
+Pozemky, areály i krajina.
+
+22
+00:00:29,276 --> 00:00:31,970
 Letecké focení a video z dronu.
 

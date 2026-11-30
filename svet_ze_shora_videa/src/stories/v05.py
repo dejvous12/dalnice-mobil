@@ -143,30 +143,26 @@ def top(c, s):
     rect(c, 300, 500, 480, 500, PAL["roof"], r=8)
     poly(c, [(300, 500), (780, 500), (640, 750), (440, 750)], "#ffffff", 0.1)
     line(c, 440, 750, 640, 750, "#7f2d1f", 8)
-    # cedule s QR na trávníku
-    qk = s.ph("frame", 0.6, 0.4)
-    with tf(c, 830, 1100, s=eback(qk)):
-        rect(c, -8, 0, 16, 120, "#6c757d")
-        rect(c, -95, -190, 190, 210, "#ffffff", r=12)
-        draw_qr(c, 0, -85, 160, quiet=False)
     # hledáček: všechno se vejde
     fk = s.ph("frame", 0.6)
     L = 100
     for (x, y, sx, sy) in [(110, 290, 1, 1), (970, 290, -1, 1), (110, 1420, 1, -1), (970, 1420, -1, -1)]:
         line(c, x, y, x + sx * L, y, "#ffffff", 14, fk)
         line(c, x, y, x, y + sy * L, "#ffffff", 14, fk)
-    if fk > 0.9 and s.since("qr") < 0:
+    if fk > 0.9:
         text(c, "VEJDE SE ✓", 540, 250, 56, "#ffffff", fk, name="black")
 
 
 def air(c, s):
-    z = ease(s.ph("qr", 1.1))
-    sc = lerp(1, 3.9, z)
-    with tf(c, W / 2, lerp(H / 2, 820, z), s=sc):
-        c.translate(-lerp(W / 2, 830, z), -lerp(H / 2, 1015, z))
+    z = ease(s.ph("qr", 1.4))
+    with tf(c, W / 2, H / 2, s=lerp(1, 1.12, z)):
+        c.translate(-W / 2, -H / 2)
         top(c, s)
-    if z > 0.95:
-        qr_hud(c, 540, 820, 624, clamp(s.since("qr") / 0.4 - 2.5), s.since("qr") - 1.2)
+    # spoušť se připravuje: ostřicí rámeček se stáhne
+    if z > 0:
+        k = z
+        rect(c, 540 - lerp(470, 420, k), 860 - lerp(640, 560, k), 2 * lerp(470, 420, k), 2 * lerp(640, 560, k),
+             "#ffd60a", k, r=16, stroke=8)
 
 
 def reveal(c, s):
@@ -195,7 +191,7 @@ def build():
              sfx=[(0.0, "whoosh_up", 0.8)]),
         Beat("frame", "air", 2.2, "Shora se vešel celý dům i pozemek.", hl={"vešel"},
              cap_y=1560, sfx=[(0.3, "click", 0.6), (0.9, "ding", 0.5)]),
-        Beat("qr", "air", 1.7, None, sfx=[(0.0, "whoosh", 0.5), (1.1, "scan", 0.6), (0.3, "riser", 0.5)]),
+        Beat("qr", "air", 1.2, None, sfx=[(0.0, "beep", 0.5), (0.4, "beep", 0.5), (0.2, "riser", 0.4)]),
         Beat("reveal", "reveal", 2.2, "Cvak. A je to.", hl={"cvak."},
              sfx=[(0.0, "shutter", 0.9), (0.15, "impact", 0.6)]),
         Beat("village", "village", 3.0, "Letecké fotky budov, pozemků a areálů. Upravené, rovnou do inzerátu.",
