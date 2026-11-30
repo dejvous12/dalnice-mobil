@@ -115,7 +115,7 @@ Prompty pro generátor videa jsou anglicky (generátory jim rozumí nejlépe).
 **1. snímek:** řada hasičských aut stříká na louku místo vody oranžovou barvu.
 **Otázka:** proč hasiči natírají louku?
 **Eskalace:**
-1. starosta dirigují megafonem „víc doleva!“
+1. starosta diriguje megafonem „víc doleva!“
 2. ovce zůstanou oranžové
 3. přiletí letadlo, pilot mává
 **Odpověď:** malují obří nápis „POZEMEK NA PRODEJ“, aby ho kupci viděli z letadla.
