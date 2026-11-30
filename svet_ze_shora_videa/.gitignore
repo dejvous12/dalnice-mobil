@@ -1,0 +1,4 @@
+assets/clips/*.mp4
+assets/voice/*.onnx
+build/
+__pycache__/

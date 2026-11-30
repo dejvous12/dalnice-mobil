@@ -1,0 +1,3275 @@
+{
+ "01": {
+  "id": "01",
+  "slug": "mesto_otocene_vzhuru",
+  "title": "Město, které ukazuje nahoru",
+  "file": "final/01_mesto_otocene_vzhuru.mp4",
+  "duration": 38.49,
+  "idea": "Animované městečko: všechny cedule se otočí k nebi, lidé (i pes) ukazují nahoru, na náměstí vyroste obří šipka. Mapa: auta jezdí nesmyslné kličky ke střeše s QR. QR moduly se rozpadnou na pixely skutečného záběru.",
+  "accent": "#ff6b4a",
+  "music": {
+   "bpm": 108,
+   "root": 62,
+   "scale": "maj",
+   "prog": [
+    0,
+    4,
+    5,
+    3
+   ],
+   "inst": "pluck",
+   "arp": [
+    0,
+    4,
+    7,
+    4,
+    2,
+    4,
+    7,
+    9
+   ]
+  },
+  "reveal_at": 17.21,
+  "cta_at": 32.82,
+  "real_clips": {
+   "v21_v": "Soumrak nad městem a dálnicí (vertikální verze)",
+   "v01": "Město v noci",
+   "v19": "Průlet nad vesnicí"
+  },
+  "thumbnail_title": "PROČ VŠICHNI\nUKAZUJÍ NAHORU?",
+  "alt_hook": "Celé město najednou ukazovalo do nebe. A nikdo nevěděl proč.",
+  "post": "Celé město najednou ukazovalo nahoru. Odpověď byla vidět až shora. 🚁 Letecké video a focení dronem – svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#leteckezabery",
+   "#videozdronu",
+   "#ceskebudejovice",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "street",
+    "start": 0.0,
+    "end": 3.29,
+    "voiceover": "Jednoho rána ukázaly všechny cedule nahoru.",
+    "sfx": [
+     [
+      0.35,
+      "click"
+     ],
+     [
+      0.7,
+      "click"
+     ],
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "people",
+    "scene": "street",
+    "start": 3.29,
+    "end": 6.04,
+    "voiceover": "Pak i lidé. Úplně všichni.",
+    "sfx": [
+     [
+      0.0,
+      "pop"
+     ],
+     [
+      0.22,
+      "pop"
+     ],
+     [
+      0.45,
+      "pop"
+     ],
+     [
+      0.7,
+      "pop"
+     ],
+     [
+      1.0,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "arrow",
+    "scene": "street",
+    "start": 6.04,
+    "end": 8.94,
+    "voiceover": "Na náměstí vyrostla obří šipka.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ],
+     [
+      0.5,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "cars",
+    "scene": "map",
+    "start": 8.94,
+    "end": 11.89,
+    "voiceover": "Auta jezdila po trasách bez smyslu.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.4,
+      "car"
+     ],
+     [
+      1.6,
+      "car"
+     ]
+    ]
+   },
+   {
+    "beat": "roof",
+    "scene": "map",
+    "start": 11.89,
+    "end": 14.33,
+    "voiceover": "Všechny vedly k jedné střeše.",
+    "sfx": [
+     [
+      0.1,
+      "pop"
+     ],
+     [
+      0.4,
+      "ding"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "map",
+    "start": 14.33,
+    "end": 17.21,
+    "voiceover": "Pochopíš to, až se podíváš shora.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ],
+     [
+      0.9,
+      "scan"
+     ],
+     [
+      0.3,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 17.21,
+    "end": 20.82,
+    "voiceover": "Některé věci dávají smysl jen z výšky.",
+    "sfx": [
+     [
+      0.0,
+      "impact"
+     ],
+     [
+      0.0,
+      "glitch"
+     ]
+    ]
+   },
+   {
+    "beat": "city",
+    "scene": "city",
+    "start": 20.82,
+    "end": 25.72,
+    "voiceover": "Ulice, střechy, celé okolí. Najednou to do sebe zapadá.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "village",
+    "scene": "village",
+    "start": 25.72,
+    "end": 32.82,
+    "voiceover": "Přesně takové záběry natáčí Svět ze shora. Plynulé video z dronu, hotové a sestříhané.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 32.82,
+    "end": 38.49,
+    "voiceover": "Ukažte své místo z jiné perspektivy. Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 1.46,
+    "text": "Jednoho rána ukázaly"
+   },
+   {
+    "start": 1.46,
+    "end": 3.3,
+    "text": "všechny cedule nahoru."
+   },
+   {
+    "start": 3.3,
+    "end": 4.41,
+    "text": "Pak i lidé."
+   },
+   {
+    "start": 4.41,
+    "end": 6.05,
+    "text": "Úplně všichni."
+   },
+   {
+    "start": 6.05,
+    "end": 8.95,
+    "text": "Na náměstí vyrostla obří šipka."
+   },
+   {
+    "start": 8.95,
+    "end": 9.94,
+    "text": "Auta jezdila"
+   },
+   {
+    "start": 9.94,
+    "end": 11.09,
+    "text": "po trasách bez"
+   },
+   {
+    "start": 11.09,
+    "end": 11.9,
+    "text": "smyslu."
+   },
+   {
+    "start": 11.9,
+    "end": 14.34,
+    "text": "Všechny vedly k jedné střeše."
+   },
+   {
+    "start": 14.34,
+    "end": 15.33,
+    "text": "Pochopíš to,"
+   },
+   {
+    "start": 15.33,
+    "end": 17.22,
+    "text": "až se podíváš shora."
+   },
+   {
+    "start": 17.22,
+    "end": 18.95,
+    "text": "Některé věci dávají"
+   },
+   {
+    "start": 18.95,
+    "end": 20.83,
+    "text": "smysl jen z výšky."
+   },
+   {
+    "start": 20.83,
+    "end": 22.15,
+    "text": "Ulice, střechy,"
+   },
+   {
+    "start": 22.15,
+    "end": 23.11,
+    "text": "celé okolí."
+   },
+   {
+    "start": 23.11,
+    "end": 25.73,
+    "text": "Najednou to do sebe zapadá."
+   },
+   {
+    "start": 25.73,
+    "end": 29.16,
+    "text": "Přesně takové záběry natáčí Svět ze shora."
+   },
+   {
+    "start": 29.16,
+    "end": 30.96,
+    "text": "Plynulé video z dronu,"
+   },
+   {
+    "start": 30.96,
+    "end": 32.64,
+    "text": "hotové a sestříhané."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "02": {
+  "id": "02",
+  "slug": "mapa_ktera_oziva",
+  "title": "Mapa, která se sama skládá",
+  "file": "final/02_mapa_ktera_oziva.mp4",
+  "duration": 36.75,
+  "idea": "Papírová mapa na stole se sama skládá do 3D: silnice se zvednou, domy vyrostou, řeka se změní ve stuhu, mapa je model na stole (hrnek = měřítko). Spadne značka, otočí se na QR, kamera se do něj ponoří.",
+  "accent": "#3a86ff",
+  "music": {
+   "bpm": 96,
+   "root": 57,
+   "scale": "dor",
+   "prog": [
+    0,
+    3,
+    6,
+    4
+   ],
+   "inst": "marimba",
+   "arp": [
+    0,
+    2,
+    4,
+    7,
+    4,
+    2,
+    0,
+    2
+   ]
+  },
+  "reveal_at": 17.45,
+  "cta_at": 31.51,
+  "real_clips": {
+   "v03": "Večer nad polem",
+   "v22": "Zasněžená krajina za soumraku"
+  },
+  "thumbnail_title": "MAPA SE\nSKLÁDÁ SAMA?",
+  "alt_hook": "Položil jsem na stůl mapu. Za tři sekundy z ní byl svět.",
+  "post": "Papírová mapa, která se sama poskládala do 3D světa. A pak ukázala, jak vypadá skutečná krajina shora. 🗺️🚁 svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#krajinashora",
+   "#leteckefoto",
+   "#jiznicechy",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "map",
+    "start": 0.0,
+    "end": 2.86,
+    "voiceover": "Tahle mapa se začala skládat sama.",
+    "sfx": [
+     [
+      0.0,
+      "paper"
+     ],
+     [
+      0.2,
+      "fold"
+     ],
+     [
+      0.7,
+      "pop"
+     ],
+     [
+      1.1,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "rise",
+    "scene": "map",
+    "start": 2.86,
+    "end": 5.97,
+    "voiceover": "Silnice se zvedly. Domy vyrostly.",
+    "sfx": [
+     [
+      0.0,
+      "fold"
+     ],
+     [
+      0.3,
+      "pop"
+     ],
+     [
+      0.6,
+      "pop"
+     ],
+     [
+      0.9,
+      "pop"
+     ],
+     [
+      1.3,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "river",
+    "scene": "map",
+    "start": 5.97,
+    "end": 8.46,
+    "voiceover": "Z řeky se stala modrá stuha.",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ]
+    ]
+   },
+   {
+    "beat": "mini",
+    "scene": "map",
+    "start": 8.46,
+    "end": 11.38,
+    "voiceover": "Z papíru byl najednou malý svět.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "pin",
+    "scene": "map",
+    "start": 11.38,
+    "end": 14.85,
+    "voiceover": "Jedna značka ukazovala na nenápadné místo.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.45,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "map",
+    "start": 14.85,
+    "end": 17.45,
+    "voiceover": "Pak se značka otočila.",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      0.3,
+      "pop"
+     ],
+     [
+      0.9,
+      "scan"
+     ],
+     [
+      0.6,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 17.45,
+    "end": 20.52,
+    "voiceover": "Shora vypadá krajina úplně jinak.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ],
+     [
+      0.8,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "fields",
+    "scene": "fields",
+    "start": 20.52,
+    "end": 26.41,
+    "voiceover": "Cesty, pole, hranice pozemků. Souvislosti, které ze země neuvidíte.",
+    "sfx": []
+   },
+   {
+    "beat": "snow",
+    "scene": "snow",
+    "start": 26.41,
+    "end": 31.51,
+    "voiceover": "Pozemky, areály i krajina. Letecké focení a video z dronu.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 31.51,
+    "end": 36.75,
+    "voiceover": "Máte místo, které stojí za to ukázat? Napište Světu ze shora.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 0.83,
+    "text": "Tahle mapa"
+   },
+   {
+    "start": 0.83,
+    "end": 2.22,
+    "text": "se začala skládat"
+   },
+   {
+    "start": 2.22,
+    "end": 2.87,
+    "text": "sama."
+   },
+   {
+    "start": 2.87,
+    "end": 4.49,
+    "text": "Silnice se zvedly."
+   },
+   {
+    "start": 4.49,
+    "end": 5.98,
+    "text": "Domy vyrostly."
+   },
+   {
+    "start": 5.98,
+    "end": 6.5,
+    "text": "Z řeky"
+   },
+   {
+    "start": 6.5,
+    "end": 7.71,
+    "text": "se stala modrá"
+   },
+   {
+    "start": 7.71,
+    "end": 8.47,
+    "text": "stuha."
+   },
+   {
+    "start": 8.47,
+    "end": 9.5,
+    "text": "Z papíru byl"
+   },
+   {
+    "start": 9.5,
+    "end": 11.39,
+    "text": "najednou malý svět."
+   },
+   {
+    "start": 11.39,
+    "end": 13.12,
+    "text": "Jedna značka ukazovala"
+   },
+   {
+    "start": 13.12,
+    "end": 14.86,
+    "text": "na nenápadné místo."
+   },
+   {
+    "start": 14.86,
+    "end": 16.61,
+    "text": "Pak se značka otočila."
+   },
+   {
+    "start": 17.46,
+    "end": 20.53,
+    "text": "Shora vypadá krajina úplně jinak."
+   },
+   {
+    "start": 20.53,
+    "end": 21.57,
+    "text": "Cesty, pole,"
+   },
+   {
+    "start": 21.57,
+    "end": 24.09,
+    "text": "hranice pozemků. Souvislosti,"
+   },
+   {
+    "start": 24.09,
+    "end": 26.42,
+    "text": "které ze země neuvidíte."
+   },
+   {
+    "start": 26.42,
+    "end": 28.64,
+    "text": "Pozemky, areály i krajina."
+   },
+   {
+    "start": 28.64,
+    "end": 31.33,
+    "text": "Letecké focení a video z dronu."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "03": {
+  "id": "03",
+  "slug": "hotel_ktery_se_schoval",
+  "title": "Hotel, který se schoval",
+  "file": "final/03_hotel_ktery_se_schoval.mp4",
+  "duration": 36.84,
+  "idea": "Hotel se schovává před hostem – za stromy, domy, kopec. Cedule se točí, host s kufrem chodí dokola. Kamera vystoupá nad stromy, střecha se přeskládá na QR, moduly se otočí jako kartičky.",
+  "accent": "#ffd166",
+  "music": {
+   "bpm": 100,
+   "root": 60,
+   "scale": "min",
+   "prog": [
+    0,
+    5,
+    2,
+    6
+   ],
+   "inst": "bell",
+   "arp": [
+    0,
+    4,
+    2,
+    4,
+    7,
+    4,
+    2,
+    4
+   ]
+  },
+  "reveal_at": 19.77,
+  "cta_at": 31.17,
+  "real_clips": {
+   "v13": "Hotel v noci",
+   "v11": "Západ slunce nad mořem"
+  },
+  "thumbnail_title": "KDE SE SCHOVAL\nTEN HOTEL?",
+  "alt_hook": "Host přijel s kufrem. Hotel se před ním schoval za kopec.",
+  "post": "Hotel, který si hraje na schovávanou. Hosté ho najdou až shora. 🏨🚁 Letecké focení a video pro ubytování – svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#ubytovani",
+   "#penzion",
+   "#hotel",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "ground",
+    "start": 0.0,
+    "end": 3.52,
+    "voiceover": "Tenhle hotel se schovává před vlastním hostem.",
+    "sfx": [
+     [
+      0.0,
+      "boing"
+     ],
+     [
+      0.3,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "hide",
+    "scene": "ground",
+    "start": 3.52,
+    "end": 6.72,
+    "voiceover": "Za stromy. Za domy. Za kopec.",
+    "sfx": [
+     [
+      0.05,
+      "boing"
+     ],
+     [
+      1.15,
+      "boing"
+     ],
+     [
+      2.25,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "signs",
+    "scene": "ground",
+    "start": 6.72,
+    "end": 9.41,
+    "voiceover": "Cedule ukazovaly na všechny strany.",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      0.4,
+      "swish"
+     ],
+     [
+      0.8,
+      "swish"
+     ]
+    ]
+   },
+   {
+    "beat": "loop",
+    "scene": "ground",
+    "start": 9.41,
+    "end": 12.91,
+    "voiceover": "A kufr se pořád vracel na stejné místo.",
+    "sfx": [
+     [
+      0.1,
+      "step"
+     ],
+     [
+      0.38,
+      "step"
+     ],
+     [
+      0.66,
+      "step"
+     ],
+     [
+      0.94,
+      "step"
+     ],
+     [
+      1.22,
+      "step"
+     ],
+     [
+      1.5,
+      "step"
+     ],
+     [
+      1.78,
+      "step"
+     ],
+     [
+      2.06,
+      "step"
+     ]
+    ]
+   },
+   {
+    "beat": "up",
+    "scene": "ground",
+    "start": 12.91,
+    "end": 15.31,
+    "voiceover": "Tak jsme vystoupali nad stromy.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ]
+    ]
+   },
+   {
+    "beat": "roofqr",
+    "scene": "air",
+    "start": 15.31,
+    "end": 18.47,
+    "voiceover": "A z výšky bylo hned jasné, kde hotel je.",
+    "sfx": [
+     [
+      0.0,
+      "fold"
+     ],
+     [
+      0.5,
+      "pop"
+     ],
+     [
+      1.0,
+      "scan"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "air",
+    "start": 18.47,
+    "end": 19.77,
+    "voiceover": null,
+    "sfx": [
+     [
+      0.0,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 19.77,
+    "end": 22.17,
+    "voiceover": "Tohle je ten pravý pohled.",
+    "sfx": [
+     [
+      0.0,
+      "impact"
+     ],
+     [
+      0.0,
+      "glitch"
+     ]
+    ]
+   },
+   {
+    "beat": "hotel",
+    "scene": "hotel",
+    "start": 22.17,
+    "end": 25.97,
+    "voiceover": "Poloha, okolí, bazén i atmosféra místa.",
+    "sfx": []
+   },
+   {
+    "beat": "sea",
+    "scene": "sea",
+    "start": 25.97,
+    "end": 31.17,
+    "voiceover": "Letecké fotky a video pro ubytování. Na web i na Booking.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 31.17,
+    "end": 36.84,
+    "voiceover": "Ukažte hostům víc než jen pokoj. Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 1.76,
+    "text": "Tenhle hotel se schovává"
+   },
+   {
+    "start": 1.76,
+    "end": 3.53,
+    "text": "před vlastním hostem."
+   },
+   {
+    "start": 3.53,
+    "end": 4.62,
+    "text": "Za stromy."
+   },
+   {
+    "start": 4.62,
+    "end": 5.5,
+    "text": "Za domy."
+   },
+   {
+    "start": 5.5,
+    "end": 6.73,
+    "text": "Za kopec."
+   },
+   {
+    "start": 6.73,
+    "end": 9.42,
+    "text": "Cedule ukazovaly na všechny strany."
+   },
+   {
+    "start": 9.42,
+    "end": 10.71,
+    "text": "A kufr se pořád"
+   },
+   {
+    "start": 10.71,
+    "end": 12.92,
+    "text": "vracel na stejné místo."
+   },
+   {
+    "start": 12.92,
+    "end": 15.05,
+    "text": "Tak jsme vystoupali nad stromy."
+   },
+   {
+    "start": 15.32,
+    "end": 17.26,
+    "text": "A z výšky bylo hned jasné,"
+   },
+   {
+    "start": 17.26,
+    "end": 18.29,
+    "text": "kde hotel je."
+   },
+   {
+    "start": 19.78,
+    "end": 21.91,
+    "text": "Tohle je ten pravý pohled."
+   },
+   {
+    "start": 22.18,
+    "end": 23.49,
+    "text": "Poloha, okolí,"
+   },
+   {
+    "start": 23.49,
+    "end": 25.98,
+    "text": "bazén i atmosféra místa."
+   },
+   {
+    "start": 25.98,
+    "end": 27.18,
+    "text": "Letecké fotky"
+   },
+   {
+    "start": 27.18,
+    "end": 27.82,
+    "text": "a video"
+   },
+   {
+    "start": 27.82,
+    "end": 29.11,
+    "text": "pro ubytování."
+   },
+   {
+    "start": 29.11,
+    "end": 30.99,
+    "text": "Na web i na Booking."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "04": {
+  "id": "04",
+  "slug": "auto_a_stin",
+  "title": "Auto, které má vlastní stín",
+  "file": "final/04_auto_a_stin.mp4",
+  "duration": 34.31,
+  "idea": "Pohled shora na alej: stín auta žije vlastním životem – předjede auto, zaparkuje, kam auto ještě nedojelo, uteče po klikaté stopě. Zastaví se a promění v QR, radiální stíračka odhalí skutečné červené auto v aleji.",
+  "accent": "#f4a261",
+  "music": {
+   "bpm": 118,
+   "root": 55,
+   "scale": "min",
+   "prog": [
+    0,
+    6,
+    5,
+    4
+   ],
+   "inst": "synth",
+   "arp": [
+    0,
+    0,
+    7,
+    0,
+    3,
+    0,
+    7,
+    5
+   ]
+  },
+  "reveal_at": 16.03,
+  "cta_at": 28.63,
+  "real_clips": {
+   "superjizda": "Auto v podzimní aleji",
+   "v20": "Lesní cesta",
+   "gt4rs": "Porsche GT4 RS"
+  },
+  "thumbnail_title": "KAM UJÍŽDÍ\nTEN STÍN?",
+  "alt_hook": "Stín tohohle auta má vlastní hlavu.",
+  "post": "Stín, který ujel vlastnímu autu. A pak ukázal, jak má vypadat záběr jízdy shora. 🚗🚁 Akční a FPV video – svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#fpv",
+   "#carvideo",
+   "#autovideo",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "road",
+    "start": 0.0,
+    "end": 2.67,
+    "voiceover": "Tohle auto má neposlušný stín.",
+    "sfx": [
+     [
+      0.0,
+      "car"
+     ],
+     [
+      0.6,
+      "swish"
+     ]
+    ]
+   },
+   {
+    "beat": "over",
+    "scene": "road",
+    "start": 2.67,
+    "end": 4.87,
+    "voiceover": "Nejdřív ho předjel.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.8,
+      "car"
+     ]
+    ]
+   },
+   {
+    "beat": "park",
+    "scene": "road",
+    "start": 4.87,
+    "end": 8.66,
+    "voiceover": "Pak zaparkoval tam, kam auto ještě vůbec nedojelo.",
+    "sfx": [
+     [
+      0.3,
+      "swish"
+     ],
+     [
+      1.3,
+      "click"
+     ],
+     [
+      1.6,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "chase",
+    "scene": "road",
+    "start": 8.66,
+    "end": 12.65,
+    "voiceover": "Řidič šlápl na plyn. A stín zase zmizel.",
+    "sfx": [
+     [
+      0.0,
+      "car"
+     ],
+     [
+      0.6,
+      "whoosh"
+     ],
+     [
+      1.4,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "road",
+    "start": 12.65,
+    "end": 16.03,
+    "voiceover": "Až se zastavil a ukázal, kam se dívat.",
+    "sfx": [
+     [
+      0.0,
+      "fold"
+     ],
+     [
+      0.3,
+      "pop"
+     ],
+     [
+      0.9,
+      "scan"
+     ],
+     [
+      0.6,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 16.03,
+    "end": 18.23,
+    "voiceover": "Shora. A v pohybu.",
+    "sfx": [
+     [
+      0.0,
+      "impact"
+     ],
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "alley",
+    "scene": "alley",
+    "start": 18.23,
+    "end": 22.78,
+    "voiceover": "Dron drží auto v záběru a letí s ním podél silnice.",
+    "sfx": []
+   },
+   {
+    "beat": "forest",
+    "scene": "forest",
+    "start": 22.78,
+    "end": 25.49,
+    "voiceover": "Auta, motorky, sport, akce.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "gt",
+    "scene": "gt",
+    "start": 25.49,
+    "end": 28.63,
+    "voiceover": "Záběry, které vypadají jako z filmu.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 28.63,
+    "end": 34.31,
+    "voiceover": "Chcete podobný záběr svého auta? Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 2.68,
+    "text": "Tohle auto má neposlušný stín."
+   },
+   {
+    "start": 2.68,
+    "end": 4.24,
+    "text": "Nejdřív ho předjel."
+   },
+   {
+    "start": 4.88,
+    "end": 6.26,
+    "text": "Pak zaparkoval tam,"
+   },
+   {
+    "start": 6.26,
+    "end": 8.67,
+    "text": "kam auto ještě vůbec nedojelo."
+   },
+   {
+    "start": 8.67,
+    "end": 10.59,
+    "text": "Řidič šlápl na plyn."
+   },
+   {
+    "start": 10.59,
+    "end": 12.66,
+    "text": "A stín zase zmizel."
+   },
+   {
+    "start": 12.66,
+    "end": 14.7,
+    "text": "Až se zastavil a ukázal,"
+   },
+   {
+    "start": 14.7,
+    "end": 16.04,
+    "text": "kam se dívat."
+   },
+   {
+    "start": 16.04,
+    "end": 17.93,
+    "text": "Shora. A v pohybu."
+   },
+   {
+    "start": 18.24,
+    "end": 19.47,
+    "text": "Dron drží auto"
+   },
+   {
+    "start": 19.47,
+    "end": 20.79,
+    "text": "v záběru a letí"
+   },
+   {
+    "start": 20.79,
+    "end": 22.79,
+    "text": "s ním podél silnice."
+   },
+   {
+    "start": 22.79,
+    "end": 25.5,
+    "text": "Auta, motorky, sport, akce."
+   },
+   {
+    "start": 25.5,
+    "end": 26.08,
+    "text": "Záběry,"
+   },
+   {
+    "start": 26.08,
+    "end": 28.45,
+    "text": "které vypadají jako z filmu."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "05": {
+  "id": "05",
+  "slug": "dum_mimo_fotku",
+  "title": "Dům, který se nevešel do fotky",
+  "file": "final/05_dum_mimo_fotku.mp4",
+  "duration": 38.71,
+  "idea": "Fotograf nedokáže vyfotit dům: na displeji jsou jen dveře. Couvá přes ulici, park, půl města, dům jako by rostl. Pohled shora: celý dům i pozemek se vejdou; QR na cedulce na trávníku, spoušť foťáku = reálná fotka.",
+  "accent": "#ff006e",
+  "music": {
+   "bpm": 112,
+   "root": 64,
+   "scale": "maj",
+   "prog": [
+    0,
+    3,
+    4,
+    0
+   ],
+   "inst": "pluck",
+   "arp": [
+    0,
+    2,
+    4,
+    2,
+    4,
+    7,
+    4,
+    2
+   ]
+  },
+  "reveal_at": 20.27,
+  "cta_at": 31.49,
+  "real_clips": {
+   "v19": "Průlet nad vesnicí",
+   "v06": "Lom a starý bagr"
+  },
+  "thumbnail_title": "PROČ SE DŮM\nNEVEJDE DO FOTKY?",
+  "alt_hook": "Couval tři kilometry. Dům se do fotky pořád nevešel.",
+  "post": "Couval přes půl města a dům se do fotky stejně nevešel. Stačilo to zkusit shora. 🏡🚁 Letecké focení nemovitostí od 1 200 Kč – svetzeshora.cz",
+  "hashtags": [
+   "#reality",
+   "#nemovitosti",
+   "#leteckefoceni",
+   "#dron",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "side",
+    "start": 0.0,
+    "end": 3.6,
+    "voiceover": "Chtěl vyfotit dům. Vešly se jen dveře.",
+    "sfx": [
+     [
+      0.0,
+      "shutter"
+     ],
+     [
+      1.4,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "back",
+    "scene": "side",
+    "start": 3.6,
+    "end": 5.0,
+    "voiceover": "Tak couval.",
+    "sfx": [
+     [
+      0.1,
+      "step"
+     ],
+     [
+      0.35,
+      "step"
+     ],
+     [
+      0.6,
+      "step"
+     ],
+     [
+      0.85,
+      "step"
+     ],
+     [
+      1.1,
+      "step"
+     ]
+    ]
+   },
+   {
+    "beat": "further",
+    "scene": "side",
+    "start": 5.0,
+    "end": 8.57,
+    "voiceover": "Přes ulici, přes park, přes půl města.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.9,
+      "pop"
+     ],
+     [
+      1.8,
+      "pop"
+     ],
+     [
+      2.6,
+      "pop"
+     ],
+     [
+      0.0,
+      "step"
+     ],
+     [
+      0.25,
+      "step"
+     ],
+     [
+      0.5,
+      "step"
+     ],
+     [
+      0.75,
+      "step"
+     ],
+     [
+      1.0,
+      "step"
+     ],
+     [
+      1.25,
+      "step"
+     ],
+     [
+      1.5,
+      "step"
+     ],
+     [
+      1.75,
+      "step"
+     ],
+     [
+      2.0,
+      "step"
+     ],
+     [
+      2.25,
+      "step"
+     ],
+     [
+      2.5,
+      "step"
+     ],
+     [
+      2.75,
+      "step"
+     ],
+     [
+      3.0,
+      "step"
+     ]
+    ]
+   },
+   {
+    "beat": "tiny",
+    "scene": "side",
+    "start": 8.57,
+    "end": 12.47,
+    "voiceover": "Telefon se zmenšoval. A dům jako by rostl.",
+    "sfx": [
+     [
+      0.0,
+      "boing"
+     ],
+     [
+      1.0,
+      "whoosh_up"
+     ]
+    ]
+   },
+   {
+    "beat": "up",
+    "scene": "side",
+    "start": 12.47,
+    "end": 15.36,
+    "voiceover": "Tak to zkusil jinak. Nahoru.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ]
+    ]
+   },
+   {
+    "beat": "frame",
+    "scene": "air",
+    "start": 15.36,
+    "end": 18.57,
+    "voiceover": "Shora se vešel celý dům i pozemek.",
+    "sfx": [
+     [
+      0.3,
+      "click"
+     ],
+     [
+      0.9,
+      "ding"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "air",
+    "start": 18.57,
+    "end": 20.27,
+    "voiceover": null,
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      1.1,
+      "scan"
+     ],
+     [
+      0.3,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 20.27,
+    "end": 22.47,
+    "voiceover": "Cvak. A je to.",
+    "sfx": [
+     [
+      0.0,
+      "shutter"
+     ],
+     [
+      0.15,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "village",
+    "scene": "village",
+    "start": 22.47,
+    "end": 28.77,
+    "voiceover": "Letecké fotky budov, pozemků a areálů. Upravené, rovnou do inzerátu.",
+    "sfx": []
+   },
+   {
+    "beat": "quarry",
+    "scene": "quarry",
+    "start": 28.77,
+    "end": 31.49,
+    "voiceover": "Celek, který ze země nevyfotíte.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 31.49,
+    "end": 38.71,
+    "voiceover": "Potřebujete ukázat nemovitost nebo pozemek? Letecké focení od 1 200 korun.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 1.65,
+    "text": "Chtěl vyfotit dům."
+   },
+   {
+    "start": 1.65,
+    "end": 3.61,
+    "text": "Vešly se jen dveře."
+   },
+   {
+    "start": 3.61,
+    "end": 4.59,
+    "text": "Tak couval."
+   },
+   {
+    "start": 5.01,
+    "end": 6.03,
+    "text": "Přes ulici,"
+   },
+   {
+    "start": 6.03,
+    "end": 6.96,
+    "text": "přes park,"
+   },
+   {
+    "start": 6.96,
+    "end": 8.58,
+    "text": "přes půl města."
+   },
+   {
+    "start": 8.58,
+    "end": 10.45,
+    "text": "Telefon se zmenšoval."
+   },
+   {
+    "start": 10.45,
+    "end": 12.48,
+    "text": "A dům jako by rostl."
+   },
+   {
+    "start": 12.48,
+    "end": 15.37,
+    "text": "Tak to zkusil jinak. Nahoru."
+   },
+   {
+    "start": 15.37,
+    "end": 17.08,
+    "text": "Shora se vešel celý"
+   },
+   {
+    "start": 17.08,
+    "end": 18.39,
+    "text": "dům i pozemek."
+   },
+   {
+    "start": 20.28,
+    "end": 21.96,
+    "text": "Cvak. A je to."
+   },
+   {
+    "start": 22.48,
+    "end": 24.31,
+    "text": "Letecké fotky budov,"
+   },
+   {
+    "start": 24.31,
+    "end": 26.79,
+    "text": "pozemků a areálů. Upravené,"
+   },
+   {
+    "start": 26.79,
+    "end": 28.78,
+    "text": "rovnou do inzerátu."
+   },
+   {
+    "start": 28.78,
+    "end": 31.31,
+    "text": "Celek, který ze země nevyfotíte."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "06": {
+  "id": "06",
+  "slug": "turista_bez_horizontu",
+  "title": "Turista, který ztratil horizont",
+  "file": "final/06_turista_bez_horizontu.mp4",
+  "duration": 38.44,
+  "idea": "Turistovi utíká horizont, krajina se mění při každém otočení, kompas ukazuje všude. Mapa roste přes celou obrazovku a změní se v krajinu z ptačí perspektivy. Kompas dopadne a ciferník se otočí na QR, iris do záběru nad mraky.",
+  "accent": "#e9c46a",
+  "music": {
+   "bpm": 92,
+   "root": 59,
+   "scale": "lyd",
+   "prog": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "inst": "bell",
+   "arp": [
+    0,
+    4,
+    7,
+    11,
+    7,
+    4,
+    2,
+    4
+   ],
+   "pad_pre": true,
+   "kick_pre": false
+  },
+  "reveal_at": 20.6,
+  "cta_at": 31.78,
+  "real_clips": {
+   "v09": "Nad mraky",
+   "v08": "Hory a mraky",
+   "v15": "Horský hřeben"
+  },
+  "thumbnail_title": "KAM SE PODĚL\nHORIZONT?",
+  "alt_hook": "Otočil se a krajina za ním byla úplně jiná.",
+  "post": "Horizont mu utekl, kompas zešílel a mapa rostla. Až shora všechno dávalo smysl. 🧭🚁 svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#krajina",
+   "#hory",
+   "#videozdronu",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "hike",
+    "start": 0.0,
+    "end": 2.72,
+    "voiceover": "Turistovi právě utekl horizont.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.8,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "turn",
+    "scene": "hike",
+    "start": 2.72,
+    "end": 6.31,
+    "voiceover": "Otočil se. A krajina byla úplně jiná.",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      0.75,
+      "swish"
+     ],
+     [
+      1.5,
+      "swish"
+     ]
+    ]
+   },
+   {
+    "beat": "compass",
+    "scene": "hike",
+    "start": 6.31,
+    "end": 9.72,
+    "voiceover": "Kompas ukazoval na všechny strany najednou.",
+    "sfx": [
+     [
+      0.0,
+      "pop"
+     ],
+     [
+      0.3,
+      "tick"
+     ],
+     [
+      0.5,
+      "tick"
+     ],
+     [
+      0.7,
+      "tick"
+     ],
+     [
+      0.9,
+      "tick"
+     ]
+    ]
+   },
+   {
+    "beat": "bigmap",
+    "scene": "hike",
+    "start": 9.72,
+    "end": 13.53,
+    "voiceover": "Tak rozložil větší mapu. A ještě větší.",
+    "sfx": [
+     [
+      0.0,
+      "paper"
+     ],
+     [
+      0.55,
+      "paper"
+     ],
+     [
+      1.1,
+      "paper"
+     ],
+     [
+      1.65,
+      "fold"
+     ]
+    ]
+   },
+   {
+    "beat": "birds",
+    "scene": "hike",
+    "start": 13.53,
+    "end": 18.0,
+    "voiceover": "Až mapa začala vypadat jako krajina z ptačí perspektivy.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "qr",
+    "start": 18.0,
+    "end": 20.6,
+    "voiceover": "A kompas konečně ukázal směr.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.5,
+      "impact"
+     ],
+     [
+      0.7,
+      "swish"
+     ],
+     [
+      1.3,
+      "scan"
+     ],
+     [
+      0.8,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 20.6,
+    "end": 24.49,
+    "voiceover": "Některá místa vypadají z výšky úplně jinak.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ],
+     [
+      0.5,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "mount",
+    "scene": "mount",
+    "start": 24.49,
+    "end": 27.66,
+    "voiceover": "Hory, lesy, údolí i mraky pod vámi.",
+    "sfx": []
+   },
+   {
+    "beat": "ridge",
+    "scene": "ridge",
+    "start": 27.66,
+    "end": 31.78,
+    "voiceover": "Krajina z ptačí perspektivy. Plynulé video z dronu.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 31.78,
+    "end": 38.44,
+    "voiceover": "Některá místa vypadají z výšky úplně jinak. Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 2.73,
+    "text": "Turistovi právě utekl horizont."
+   },
+   {
+    "start": 2.73,
+    "end": 3.66,
+    "text": "Otočil se."
+   },
+   {
+    "start": 3.66,
+    "end": 6.32,
+    "text": "A krajina byla úplně jiná."
+   },
+   {
+    "start": 6.32,
+    "end": 7.48,
+    "text": "Kompas ukazoval"
+   },
+   {
+    "start": 7.48,
+    "end": 8.8,
+    "text": "na všechny strany"
+   },
+   {
+    "start": 8.8,
+    "end": 9.73,
+    "text": "najednou."
+   },
+   {
+    "start": 9.73,
+    "end": 11.98,
+    "text": "Tak rozložil větší mapu."
+   },
+   {
+    "start": 11.98,
+    "end": 13.54,
+    "text": "A ještě větší."
+   },
+   {
+    "start": 13.54,
+    "end": 15.61,
+    "text": "Až mapa začala vypadat jako"
+   },
+   {
+    "start": 15.61,
+    "end": 18.01,
+    "text": "krajina z ptačí perspektivy."
+   },
+   {
+    "start": 18.01,
+    "end": 20.61,
+    "text": "A kompas konečně ukázal směr."
+   },
+   {
+    "start": 20.61,
+    "end": 22.52,
+    "text": "Některá místa vypadají"
+   },
+   {
+    "start": 22.52,
+    "end": 24.5,
+    "text": "z výšky úplně jinak."
+   },
+   {
+    "start": 24.5,
+    "end": 25.44,
+    "text": "Hory, lesy,"
+   },
+   {
+    "start": 25.44,
+    "end": 27.67,
+    "text": "údolí i mraky pod vámi."
+   },
+   {
+    "start": 27.67,
+    "end": 29.84,
+    "text": "Krajina z ptačí perspektivy."
+   },
+   {
+    "start": 29.84,
+    "end": 31.6,
+    "text": "Plynulé video z dronu."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "07": {
+  "id": "07",
+  "slug": "stavba_z_legaa",
+  "title": "Stavba, která roste jako ze stavebnice",
+  "file": "final/07_stavba_z_legaa.mp4",
+  "duration": 32.39,
+  "idea": "Na prázdné podložce se samo staví z barevných kostek, přibude cesta, parkoviště, stromy. Oddálení: je to model na stole. Poslední dílek = QR; kostičky QR odletí nahoru a pod nimi je skutečný areál.",
+  "accent": "#ffb703",
+  "music": {
+   "bpm": 120,
+   "root": 62,
+   "scale": "maj",
+   "prog": [
+    0,
+    4,
+    3,
+    4
+   ],
+   "inst": "marimba",
+   "arp": [
+    0,
+    4,
+    7,
+    4,
+    9,
+    7,
+    4,
+    2
+   ]
+  },
+  "reveal_at": 16.67,
+  "cta_at": 27.03,
+  "real_clips": {
+   "v18": "Solární park",
+   "v14": "Přehrada v soutěsce"
+  },
+  "thumbnail_title": "KDO TO\nSTAVÍ?",
+  "alt_hook": "Kostky přilétaly samy. Nikdo je nestavěl.",
+  "post": "Areál, který se poskládal sám jako ze stavebnice. Ve skutečnosti ho nejlíp ukážete shora. 🧱🚁 svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#stavba",
+   "#areal",
+   "#leteckefoto",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "build",
+    "start": 0.0,
+    "end": 3.4,
+    "voiceover": "Na prázdném pozemku se začalo stavět samo.",
+    "sfx": [
+     [
+      0.3,
+      "brick"
+     ],
+     [
+      0.9,
+      "brick"
+     ],
+     [
+      1.5,
+      "brick"
+     ]
+    ]
+   },
+   {
+    "beat": "grow",
+    "scene": "build",
+    "start": 3.4,
+    "end": 6.97,
+    "voiceover": "Každý díl přiletěl přesně na své místo.",
+    "sfx": [
+     [
+      0.1,
+      "brick"
+     ],
+     [
+      0.22,
+      "brick"
+     ],
+     [
+      0.34,
+      "brick"
+     ],
+     [
+      0.46,
+      "brick"
+     ],
+     [
+      0.58,
+      "brick"
+     ],
+     [
+      0.7,
+      "brick"
+     ],
+     [
+      0.82,
+      "brick"
+     ],
+     [
+      0.94,
+      "brick"
+     ],
+     [
+      1.06,
+      "brick"
+     ],
+     [
+      1.18,
+      "brick"
+     ],
+     [
+      1.3,
+      "brick"
+     ],
+     [
+      1.42,
+      "brick"
+     ],
+     [
+      1.54,
+      "brick"
+     ],
+     [
+      1.66,
+      "brick"
+     ],
+     [
+      1.78,
+      "brick"
+     ],
+     [
+      1.9,
+      "brick"
+     ],
+     [
+      2.02,
+      "brick"
+     ],
+     [
+      2.14,
+      "brick"
+     ],
+     [
+      2.26,
+      "brick"
+     ],
+     [
+      2.38,
+      "brick"
+     ]
+    ]
+   },
+   {
+    "beat": "roads",
+    "scene": "build",
+    "start": 6.97,
+    "end": 10.19,
+    "voiceover": "Pak přibyla cesta, parkoviště a zeleň.",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      0.35,
+      "swish"
+     ],
+     [
+      0.7,
+      "swish"
+     ],
+     [
+      1.0,
+      "pop"
+     ],
+     [
+      1.3,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "table",
+    "scene": "build",
+    "start": 10.19,
+    "end": 13.92,
+    "voiceover": "A celý areál byl najednou model na stole.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "build",
+    "start": 13.92,
+    "end": 16.67,
+    "voiceover": "Chyběl jen poslední dílek.",
+    "sfx": [
+     [
+      0.0,
+      "brick"
+     ],
+     [
+      0.6,
+      "whoosh"
+     ],
+     [
+      1.6,
+      "scan"
+     ],
+     [
+      1.0,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 16.67,
+    "end": 19.93,
+    "voiceover": "Takhle vypadá skutečný areál z výšky.",
+    "sfx": [
+     [
+      0.0,
+      "brick"
+     ],
+     [
+      0.15,
+      "brick"
+     ],
+     [
+      0.3,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "solar",
+    "scene": "solar",
+    "start": 19.93,
+    "end": 23.19,
+    "voiceover": "Přehled celého místa, poloha i okolí.",
+    "sfx": []
+   },
+   {
+    "beat": "dam",
+    "scene": "dam",
+    "start": 23.19,
+    "end": 27.03,
+    "voiceover": "Fotky a video z dronu pro budovy, pozemky a areály.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 27.03,
+    "end": 32.39,
+    "voiceover": "Ukažte svůj projekt v celku. Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 1.47,
+    "text": "Na prázdném pozemku"
+   },
+   {
+    "start": 1.47,
+    "end": 3.41,
+    "text": "se začalo stavět samo."
+   },
+   {
+    "start": 3.41,
+    "end": 5.6,
+    "text": "Každý díl přiletěl přesně"
+   },
+   {
+    "start": 5.6,
+    "end": 6.98,
+    "text": "na své místo."
+   },
+   {
+    "start": 6.98,
+    "end": 8.43,
+    "text": "Pak přibyla cesta,"
+   },
+   {
+    "start": 8.43,
+    "end": 10.2,
+    "text": "parkoviště a zeleň."
+   },
+   {
+    "start": 10.2,
+    "end": 11.6,
+    "text": "A celý areál byl"
+   },
+   {
+    "start": 11.6,
+    "end": 13.93,
+    "text": "najednou model na stole."
+   },
+   {
+    "start": 13.93,
+    "end": 16.68,
+    "text": "Chyběl jen poslední dílek."
+   },
+   {
+    "start": 16.68,
+    "end": 19.94,
+    "text": "Takhle vypadá skutečný areál z výšky."
+   },
+   {
+    "start": 19.94,
+    "end": 21.7,
+    "text": "Přehled celého místa,"
+   },
+   {
+    "start": 21.7,
+    "end": 23.2,
+    "text": "poloha i okolí."
+   },
+   {
+    "start": 23.2,
+    "end": 24.16,
+    "text": "Fotky a video"
+   },
+   {
+    "start": 24.16,
+    "end": 25.55,
+    "text": "z dronu pro budovy,"
+   },
+   {
+    "start": 25.55,
+    "end": 26.85,
+    "text": "pozemky a areály."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "08": {
+  "id": "08",
+  "slug": "akce_z_vysky",
+  "title": "Svatební hosté a obří obrazec",
+  "file": "final/08_akce_z_vysky.mp4",
+  "duration": 34.38,
+  "idea": "Svatební hosté mají vytvořit srdce. Ze země paráda, shora brambora. Přicházejí další hosté, tvar se mění, až z velké výšky tvoří funkční QR. Hosté-tečky se zvětší v okna do reálných záběrů akce.",
+  "accent": "#f497b6",
+  "music": {
+   "bpm": 104,
+   "root": 65,
+   "scale": "maj",
+   "prog": [
+    0,
+    5,
+    3,
+    4
+   ],
+   "inst": "pluck",
+   "arp": [
+    0,
+    2,
+    4,
+    5,
+    4,
+    2,
+    0,
+    4
+   ]
+  },
+  "reveal_at": 17.1,
+  "cta_at": 27.23,
+  "real_clips": {
+   "v12": "Vodní skútr",
+   "v17": "Motorka do kopce",
+   "v16": "FPV za motorkou lesem"
+  },
+  "thumbnail_title": "MĚLO TO BÝT\nSRDCE?",
+  "alt_hook": "Fotograf chtěl srdce. Shora to byla brambora.",
+  "post": "Hosté chtěli srdce. Shora to byla brambora. 🥔😅 Akce, sport a pohyb z perspektivy, kterou ze země nenatočíte – svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#akce",
+   "#fpv",
+   "#videozdronu",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "ground",
+    "start": 0.0,
+    "end": 3.88,
+    "voiceover": "Svatební hosté měli vytvořit obří srdce.",
+    "sfx": [
+     [
+      0.0,
+      "crowd"
+     ],
+     [
+      0.3,
+      "pop"
+     ],
+     [
+      1.0,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "side",
+    "scene": "ground",
+    "start": 3.88,
+    "end": 5.99,
+    "voiceover": "Ze země to vypadalo skvěle.",
+    "sfx": [
+     [
+      0.6,
+      "ding"
+     ],
+     [
+      0.0,
+      "crowd"
+     ]
+    ]
+   },
+   {
+    "beat": "above",
+    "scene": "ground",
+    "start": 5.99,
+    "end": 7.39,
+    "voiceover": "Jenže shora...",
+    "sfx": [
+     [
+      0.0,
+      "whoosh_up"
+     ]
+    ]
+   },
+   {
+    "beat": "potato",
+    "scene": "air",
+    "start": 7.39,
+    "end": 9.19,
+    "voiceover": "...to byla brambora.",
+    "sfx": [
+     [
+      0.0,
+      "boing"
+     ],
+     [
+      0.4,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "more",
+    "scene": "air",
+    "start": 9.19,
+    "end": 13.24,
+    "voiceover": "Přišli další hosté. A tvar se pořád měnil.",
+    "sfx": [
+     [
+      0.0,
+      "crowd"
+     ],
+     [
+      0.2,
+      "step"
+     ],
+     [
+      0.35,
+      "step"
+     ],
+     [
+      0.5,
+      "step"
+     ],
+     [
+      0.65,
+      "step"
+     ],
+     [
+      0.8,
+      "step"
+     ],
+     [
+      0.95,
+      "step"
+     ],
+     [
+      1.1,
+      "step"
+     ],
+     [
+      1.25,
+      "step"
+     ],
+     [
+      1.4,
+      "step"
+     ],
+     [
+      1.55,
+      "step"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "air",
+    "start": 13.24,
+    "end": 17.1,
+    "voiceover": "Až se z dost velké výšky poskládali do tohohle.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      1.2,
+      "ding"
+     ],
+     [
+      1.6,
+      "scan"
+     ],
+     [
+      1.0,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 17.1,
+    "end": 20.23,
+    "voiceover": "Z výšky vypadá každá akce jinak.",
+    "sfx": [
+     [
+      0.0,
+      "impact"
+     ],
+     [
+      0.0,
+      "whoosh_up"
+     ]
+    ]
+   },
+   {
+    "beat": "moto",
+    "scene": "moto",
+    "start": 20.23,
+    "end": 24.38,
+    "voiceover": "Sport, motorky i akce. Klidné záběry shora.",
+    "sfx": []
+   },
+   {
+    "beat": "fpv",
+    "scene": "fpv",
+    "start": 24.38,
+    "end": 27.23,
+    "voiceover": "Nebo rychlé průlety FPV dronem.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 27.23,
+    "end": 34.38,
+    "voiceover": "Zachyťte svou akci z pohledu, který ze země neuvidíte. Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 1.78,
+    "text": "Svatební hosté měli"
+   },
+   {
+    "start": 1.78,
+    "end": 3.89,
+    "text": "vytvořit obří srdce."
+   },
+   {
+    "start": 3.89,
+    "end": 6.0,
+    "text": "Ze země to vypadalo skvěle."
+   },
+   {
+    "start": 6.0,
+    "end": 7.4,
+    "text": "Jenže shora..."
+   },
+   {
+    "start": 7.4,
+    "end": 8.61,
+    "text": "...to byla brambora."
+   },
+   {
+    "start": 9.2,
+    "end": 10.97,
+    "text": "Přišli další hosté."
+   },
+   {
+    "start": 10.97,
+    "end": 13.25,
+    "text": "A tvar se pořád měnil."
+   },
+   {
+    "start": 13.25,
+    "end": 14.67,
+    "text": "Až se z dost velké"
+   },
+   {
+    "start": 14.67,
+    "end": 17.11,
+    "text": "výšky poskládali do tohohle."
+   },
+   {
+    "start": 17.11,
+    "end": 18.41,
+    "text": "Z výšky vypadá"
+   },
+   {
+    "start": 18.41,
+    "end": 20.24,
+    "text": "každá akce jinak."
+   },
+   {
+    "start": 20.24,
+    "end": 22.29,
+    "text": "Sport, motorky i akce."
+   },
+   {
+    "start": 22.29,
+    "end": 24.39,
+    "text": "Klidné záběry shora."
+   },
+   {
+    "start": 24.39,
+    "end": 27.05,
+    "text": "Nebo rychlé průlety FPV dronem."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "09": {
+  "id": "09",
+  "slug": "mesto_jako_hra",
+  "title": "Město jako desková hra",
+  "file": "final/09_mesto_jako_hra.mp4",
+  "duration": 32.22,
+  "idea": "Město jako desková hra: kostka, figurka hodí šestkou a skončí na poli ZPÁTKY NA START. Plán se točí a skládá do obrazce (QR). Deska se otočí jako karta a na rubu je skutečné město při soumraku.",
+  "accent": "#ffd166",
+  "music": {
+   "bpm": 126,
+   "root": 60,
+   "scale": "maj",
+   "prog": [
+    0,
+    3,
+    4,
+    3
+   ],
+   "inst": "marimba",
+   "arp": [
+    0,
+    4,
+    2,
+    4,
+    7,
+    4,
+    9,
+    7
+   ]
+  },
+  "reveal_at": 15.76,
+  "cta_at": 26.15,
+  "real_clips": {
+   "v21": "Soumrak nad městem a dálnicí",
+   "v10": "Ostrov z výšky"
+  },
+  "thumbnail_title": "KDO HRAJE\nS CELÝM MĚSTEM?",
+  "alt_hook": "Hodil šestkou. Město se pod ním posunulo.",
+  "post": "Město jako desková hra: hodíš šestkou a jdeš zpátky na start. 🎲 Skutečné místo ukážeme shora – svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#mestoshora",
+   "#leteckevideo",
+   "#ceskebudejovice",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "game",
+    "start": 0.0,
+    "end": 3.1,
+    "voiceover": "Celé město se proměnilo v deskovou hru.",
+    "sfx": [
+     [
+      0.0,
+      "dice"
+     ],
+     [
+      0.8,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "dice",
+    "scene": "game",
+    "start": 3.1,
+    "end": 5.7,
+    "voiceover": "Figurka hodila šestkou.",
+    "sfx": [
+     [
+      0.0,
+      "dice"
+     ],
+     [
+      0.6,
+      "pop"
+     ],
+     [
+      0.9,
+      "pop"
+     ],
+     [
+      1.2,
+      "pop"
+     ],
+     [
+      1.5,
+      "pop"
+     ],
+     [
+      1.8,
+      "pop"
+     ],
+     [
+      2.1,
+      "pop"
+     ]
+    ]
+   },
+   {
+    "beat": "shift",
+    "scene": "game",
+    "start": 5.7,
+    "end": 9.69,
+    "voiceover": "Jenže budovy se posunuly. A zpátky na start!",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      1.0,
+      "boing"
+     ],
+     [
+      1.3,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "fold",
+    "scene": "game",
+    "start": 9.69,
+    "end": 13.04,
+    "voiceover": "Hrací plán se začal točit a skládat.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.8,
+      "fold"
+     ],
+     [
+      1.3,
+      "fold"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "game",
+    "start": 13.04,
+    "end": 15.76,
+    "voiceover": "Až z něj zbyl jediný obrazec.",
+    "sfx": [
+     [
+      0.0,
+      "pop"
+     ],
+     [
+      0.8,
+      "scan"
+     ],
+     [
+      0.6,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 15.76,
+    "end": 18.95,
+    "voiceover": "Na druhé straně bylo skutečné město.",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      0.45,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "city",
+    "scene": "city",
+    "start": 18.95,
+    "end": 22.14,
+    "voiceover": "Bez pravidel. Jen z nového pohledu.",
+    "sfx": []
+   },
+   {
+    "beat": "island",
+    "scene": "island",
+    "start": 22.14,
+    "end": 26.15,
+    "voiceover": "Celé místo jako na dlani. Video a fotky z dronu.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 26.15,
+    "end": 32.22,
+    "voiceover": "Podívejte se na své místo z úplně jiné perspektivy. Napište Světu ze shora.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 1.74,
+    "text": "Celé město se proměnilo"
+   },
+   {
+    "start": 1.74,
+    "end": 3.11,
+    "text": "v deskovou hru."
+   },
+   {
+    "start": 3.11,
+    "end": 5.05,
+    "text": "Figurka hodila šestkou."
+   },
+   {
+    "start": 5.71,
+    "end": 7.89,
+    "text": "Jenže budovy se posunuly."
+   },
+   {
+    "start": 7.89,
+    "end": 9.7,
+    "text": "A zpátky na start!"
+   },
+   {
+    "start": 9.7,
+    "end": 11.39,
+    "text": "Hrací plán se začal"
+   },
+   {
+    "start": 11.39,
+    "end": 13.05,
+    "text": "točit a skládat."
+   },
+   {
+    "start": 13.05,
+    "end": 13.76,
+    "text": "Až z něj"
+   },
+   {
+    "start": 13.76,
+    "end": 15.77,
+    "text": "zbyl jediný obrazec."
+   },
+   {
+    "start": 15.77,
+    "end": 17.03,
+    "text": "Na druhé straně"
+   },
+   {
+    "start": 17.03,
+    "end": 18.96,
+    "text": "bylo skutečné město."
+   },
+   {
+    "start": 18.96,
+    "end": 20.09,
+    "text": "Bez pravidel."
+   },
+   {
+    "start": 20.09,
+    "end": 22.15,
+    "text": "Jen z nového pohledu."
+   },
+   {
+    "start": 22.15,
+    "end": 24.16,
+    "text": "Celé místo jako na dlani."
+   },
+   {
+    "start": 24.16,
+    "end": 25.97,
+    "text": "Video a fotky z dronu."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ },
+ "10": {
+  "id": "10",
+  "slug": "hledani_spravneho_uhlu",
+  "title": "Kamera, která hledá nejlepší úhel",
+  "file": "final/10_hledani_spravneho_uhlu.mp4",
+  "duration": 34.83,
+  "idea": "Hledáček kamery: záběr na rozhlednu pořád něco kazí – list, strom, cedule OBJÍŽĎKA, roh budovy, obří květina, náklon. Na sloupu se objeví malá QR nálepka, kamera zaostří a QR se rozpixeluje do skutečného záběru z dronu.",
+  "accent": "#ffd60a",
+  "music": {
+   "bpm": 110,
+   "root": 62,
+   "scale": "dor",
+   "prog": [
+    0,
+    3,
+    4,
+    6
+   ],
+   "inst": "synth",
+   "arp": [
+    0,
+    7,
+    3,
+    7,
+    5,
+    7,
+    3,
+    2
+   ]
+  },
+  "reveal_at": 15.37,
+  "cta_at": 28.07,
+  "real_clips": {
+   "v07": "Člun na tyrkysové vodě",
+   "v02": "FPV mezi štíty Alp",
+   "v04": "FPV nad ledovcem",
+   "v05": "FPV lesem do údolí"
+  },
+  "thumbnail_title": "PROČ TO NEJDE\nVYFOTIT?",
+  "alt_hook": "Strom, cedule, roh domu a obří květina. Tenhle záběr nejde udělat.",
+  "post": "Strom, cedule, roh budovy a obří květina. Nejlepší úhel se někdy najde jen shora. 🎥🚁 svetzeshora.cz",
+  "hashtags": [
+   "#dron",
+   "#fpv",
+   "#videozdronu",
+   "#perspektiva",
+   "#svetzeshora"
+  ],
+  "beats": [
+   {
+    "beat": "hook",
+    "scene": "vf",
+    "start": 0.0,
+    "end": 2.85,
+    "voiceover": "Tenhle záběr pořád něco kazí.",
+    "sfx": [
+     [
+      0.0,
+      "beep"
+     ],
+     [
+      0.5,
+      "swish"
+     ]
+    ]
+   },
+   {
+    "beat": "tree",
+    "scene": "vf",
+    "start": 2.85,
+    "end": 4.4,
+    "voiceover": "Nejdřív strom.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "sign",
+    "scene": "vf",
+    "start": 4.4,
+    "end": 5.8,
+    "voiceover": "Pak cedule.",
+    "sfx": [
+     [
+      0.0,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "corner",
+    "scene": "vf",
+    "start": 5.8,
+    "end": 8.5,
+    "voiceover": "Roh budovy. A obří květina.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ],
+     [
+      0.9,
+      "boing"
+     ]
+    ]
+   },
+   {
+    "beat": "tilt",
+    "scene": "vf",
+    "start": 8.5,
+    "end": 12.0,
+    "voiceover": "Kamera se nakláněla, couvala, točila se...",
+    "sfx": [
+     [
+      0.0,
+      "swish"
+     ],
+     [
+      0.7,
+      "swish"
+     ],
+     [
+      1.4,
+      "swish"
+     ],
+     [
+      1.9,
+      "beep"
+     ]
+    ]
+   },
+   {
+    "beat": "qr",
+    "scene": "vf",
+    "start": 12.0,
+    "end": 15.37,
+    "voiceover": "Až se na sloupu objevil malý čtvereček.",
+    "sfx": [
+     [
+      0.0,
+      "pop"
+     ],
+     [
+      0.4,
+      "beep"
+     ],
+     [
+      0.9,
+      "whoosh"
+     ],
+     [
+      2.0,
+      "ding"
+     ],
+     [
+      1.4,
+      "riser"
+     ]
+    ]
+   },
+   {
+    "beat": "reveal",
+    "scene": "reveal",
+    "start": 15.37,
+    "end": 18.91,
+    "voiceover": "Správný úhel se často najde až z výšky.",
+    "sfx": [
+     [
+      0.0,
+      "glitch"
+     ],
+     [
+      0.3,
+      "impact"
+     ]
+    ]
+   },
+   {
+    "beat": "fpv",
+    "scene": "fpv",
+    "start": 18.91,
+    "end": 22.32,
+    "voiceover": "Plynulé video. Rychlé průlety FPV.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "glacier",
+    "scene": "glacier",
+    "start": 22.32,
+    "end": 25.31,
+    "voiceover": "Sledování pohybu. Fotky i video.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "forest",
+    "scene": "forest",
+    "start": 25.31,
+    "end": 28.07,
+    "voiceover": "Vždycky z té nejlepší perspektivy.",
+    "sfx": [
+     [
+      0.0,
+      "whoosh"
+     ]
+    ]
+   },
+   {
+    "beat": "cta",
+    "scene": "cta",
+    "start": 28.07,
+    "end": 34.83,
+    "voiceover": "Každý záběr potřebuje správnou perspektivu. Napište a domluvte si natáčení.",
+    "sfx": [
+     [
+      0.0,
+      "chime"
+     ]
+    ]
+   }
+  ],
+  "captions": [
+   {
+    "start": 0.0,
+    "end": 2.86,
+    "text": "Tenhle záběr pořád něco kazí."
+   },
+   {
+    "start": 2.86,
+    "end": 4.41,
+    "text": "Nejdřív strom."
+   },
+   {
+    "start": 4.41,
+    "end": 5.34,
+    "text": "Pak cedule."
+   },
+   {
+    "start": 5.81,
+    "end": 6.85,
+    "text": "Roh budovy."
+   },
+   {
+    "start": 6.85,
+    "end": 8.51,
+    "text": "A obří květina."
+   },
+   {
+    "start": 8.51,
+    "end": 10.82,
+    "text": "Kamera se nakláněla, couvala,"
+   },
+   {
+    "start": 10.82,
+    "end": 12.01,
+    "text": "točila se..."
+   },
+   {
+    "start": 12.01,
+    "end": 13.25,
+    "text": "Až se na sloupu"
+   },
+   {
+    "start": 13.25,
+    "end": 15.38,
+    "text": "objevil malý čtvereček."
+   },
+   {
+    "start": 15.38,
+    "end": 17.21,
+    "text": "Správný úhel se často"
+   },
+   {
+    "start": 17.21,
+    "end": 18.92,
+    "text": "najde až z výšky."
+   },
+   {
+    "start": 18.92,
+    "end": 20.27,
+    "text": "Plynulé video."
+   },
+   {
+    "start": 20.27,
+    "end": 22.33,
+    "text": "Rychlé průlety FPV."
+   },
+   {
+    "start": 22.33,
+    "end": 23.84,
+    "text": "Sledování pohybu."
+   },
+   {
+    "start": 23.84,
+    "end": 25.32,
+    "text": "Fotky i video."
+   },
+   {
+    "start": 25.32,
+    "end": 27.89,
+    "text": "Vždycky z té nejlepší perspektivy."
+   }
+  ],
+  "qr_target": "https://svetzeshora.cz/"
+ }
+}
