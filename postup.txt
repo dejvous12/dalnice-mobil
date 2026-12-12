@@ -10,3 +10,15 @@ HOTOVO	Český Krumlov	3	Svatební a eventová místa, zámky, statky	14 nových
 HOTOVO	Český Krumlov	4	Sportoviště	52 nových záznamů	2026-12-12 12:55
 HOTOVO	Český Krumlov	5	Auto/moto/reality/developeři	65 nových záznamů	2026-12-12 12:55
 HOTOVO	Český Krumlov	6	Zajímavá místa a akce	51 nových záznamů	2026-12-12 12:56
+HOTOVO	Jindřichův Hradec	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	436 nových záznamů	2026-12-12 13:11
+HOTOVO	Jindřichův Hradec	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	183 nových záznamů	2026-12-12 13:12
+HOTOVO	Jindřichův Hradec	3	Svatební a eventová místa, zámky, statky	16 nových záznamů	2026-12-12 13:12
+HOTOVO	Jindřichův Hradec	4	Sportoviště	57 nových záznamů	2026-12-12 13:12
+HOTOVO	Jindřichův Hradec	5	Auto/moto/reality/developeři	57 nových záznamů	2026-12-12 13:12
+HOTOVO	Jindřichův Hradec	6	Zajímavá místa a akce	32 nových záznamů	2026-12-12 13:13
+HOTOVO	Písek	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	93 nových záznamů	2026-12-12 13:16
+HOTOVO	Písek	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	106 nových záznamů	2026-12-12 13:17
+HOTOVO	Písek	3	Svatební a eventová místa, zámky, statky	8 nových záznamů	2026-12-12 13:17
+HOTOVO	Písek	4	Sportoviště	38 nových záznamů	2026-12-12 13:17
+HOTOVO	Písek	5	Auto/moto/reality/developeři	49 nových záznamů	2026-12-12 13:17
+HOTOVO	Písek	6	Zajímavá místa a akce	31 nových záznamů	2026-12-12 13:18
