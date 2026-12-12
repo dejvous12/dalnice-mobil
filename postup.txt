@@ -34,3 +34,25 @@ HOTOVO	Strakonice	3	Svatební a eventová místa, zámky, statky	9 nových zázn
 HOTOVO	Strakonice	4	Sportoviště	27 nových záznamů	2026-12-12 13:29
 HOTOVO	Strakonice	5	Auto/moto/reality/developeři	46 nových záznamů	2026-12-12 13:30
 HOTOVO	Strakonice	6	Zajímavá místa a akce	21 nových záznamů	2026-12-12 13:30
+HOTOVO	Tábor	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	137 nových záznamů	2026-12-12 13:39
+HOTOVO	Tábor	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	179 nových záznamů	2026-12-12 13:39
+HOTOVO	Tábor	3	Svatební a eventová místa, zámky, statky	4 nových záznamů	2026-12-12 13:39
+HOTOVO	Tábor	4	Sportoviště	56 nových záznamů	2026-12-12 13:40
+HOTOVO	Tábor	5	Auto/moto/reality/developeři	101 nových záznamů	2026-12-12 13:40
+HOTOVO	Tábor	6	Zajímavá místa a akce	26 nových záznamů	2026-12-12 13:40
+DOPLNĚNO	Český Krumlov	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Český Krumlov	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Český Krumlov	4	Sportoviště	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Český Krumlov	6	Zajímavá místa a akce	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Jindřichův Hradec	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Jindřichův Hradec	4	Sportoviště	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Písek	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Prachatice	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Prachatice	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Prachatice	4	Sportoviště	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Tábor	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Tábor	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Tábor	4	Sportoviště	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Tábor	5	Auto/moto/reality/developeři	0 nových záznamů	2026-12-12 13:41
+DOPLNĚNO	Tábor	6	Zajímavá místa a akce	0 nových záznamů	2026-12-12 13:41
+SOUHRN	Jihočeský kraj kompletní – všech 7 okresů × 6 kategorií hotovo	4407 záznamů (skóre 5: 1339, skóre 4: 1587, skóre 3: 1481)	2026-12-12
