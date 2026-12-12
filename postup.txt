@@ -22,3 +22,15 @@ HOTOVO	Písek	3	Svatební a eventová místa, zámky, statky	8 nových záznamů
 HOTOVO	Písek	4	Sportoviště	38 nových záznamů	2026-12-12 13:17
 HOTOVO	Písek	5	Auto/moto/reality/developeři	49 nových záznamů	2026-12-12 13:17
 HOTOVO	Písek	6	Zajímavá místa a akce	31 nových záznamů	2026-12-12 13:18
+HOTOVO	Prachatice	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	303 nových záznamů	2026-12-12 13:25
+HOTOVO	Prachatice	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	83 nových záznamů	2026-12-12 13:25
+HOTOVO	Prachatice	3	Svatební a eventová místa, zámky, statky	4 nových záznamů	2026-12-12 13:25
+HOTOVO	Prachatice	4	Sportoviště	26 nových záznamů	2026-12-12 13:26
+HOTOVO	Prachatice	5	Auto/moto/reality/developeři	32 nových záznamů	2026-12-12 13:26
+HOTOVO	Prachatice	6	Zajímavá místa a akce	16 nových záznamů	2026-12-12 13:26
+HOTOVO	Strakonice	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	71 nových záznamů	2026-12-12 13:29
+HOTOVO	Strakonice	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	83 nových záznamů	2026-12-12 13:29
+HOTOVO	Strakonice	3	Svatební a eventová místa, zámky, statky	9 nových záznamů	2026-12-12 13:29
+HOTOVO	Strakonice	4	Sportoviště	27 nových záznamů	2026-12-12 13:29
+HOTOVO	Strakonice	5	Auto/moto/reality/developeři	46 nových záznamů	2026-12-12 13:30
+HOTOVO	Strakonice	6	Zajímavá místa a akce	21 nových záznamů	2026-12-12 13:30
