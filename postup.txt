@@ -4,3 +4,9 @@ HOTOVO	České Budějovice	3	Svatební a eventová místa, zámky, statky	27 nov
 HOTOVO	České Budějovice	4	Sportoviště	92 nových záznamů	2026-12-12 12:38
 HOTOVO	České Budějovice	5	Auto/moto/reality/developeři	313 nových záznamů	2026-12-12 12:38
 HOTOVO	České Budějovice	6	Zajímavá místa a akce	54 nových záznamů	2026-12-12 12:38
+HOTOVO	Český Krumlov	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	464 nových záznamů	2026-12-12 12:55
+HOTOVO	Český Krumlov	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	209 nových záznamů	2026-12-12 12:55
+HOTOVO	Český Krumlov	3	Svatební a eventová místa, zámky, statky	14 nových záznamů	2026-12-12 12:55
+HOTOVO	Český Krumlov	4	Sportoviště	52 nových záznamů	2026-12-12 12:55
+HOTOVO	Český Krumlov	5	Auto/moto/reality/developeři	65 nových záznamů	2026-12-12 12:55
+HOTOVO	Český Krumlov	6	Zajímavá místa a akce	51 nových záznamů	2026-12-12 12:56
