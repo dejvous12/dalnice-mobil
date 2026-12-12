@@ -1,0 +1,6 @@
+HOTOVO	České Budějovice	1	Ubytování (hotel/penzion/apartmány/glamping/wellness)	274 nových záznamů	2026-12-12 12:37
+HOTOVO	České Budějovice	2	Gastro (restaurace/kavárna/bar/pivovar/vinařství)	462 nových záznamů	2026-12-12 12:37
+HOTOVO	České Budějovice	3	Svatební a eventová místa, zámky, statky	27 nových záznamů	2026-12-12 12:38
+HOTOVO	České Budějovice	4	Sportoviště	92 nových záznamů	2026-12-12 12:38
+HOTOVO	České Budějovice	5	Auto/moto/reality/developeři	313 nových záznamů	2026-12-12 12:38
+HOTOVO	České Budějovice	6	Zajímavá místa a akce	54 nových záznamů	2026-12-12 12:38
