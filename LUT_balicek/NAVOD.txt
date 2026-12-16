@@ -3,8 +3,16 @@ LUT BALÍČEK – 1000 originálních LUTů + výběr TOP 100
 
 Složky:
   TOP_100_LUTs/        100 nejlepších LUTů (.cube, 33x33x33), číslované podle pořadí
-  TOP_100_nahledy/     před/po náhled pro každý z TOP 100
+  TOP_100_nahledy/     před/po náhled každého z TOP 100 na 6 skutečných fotkách
+  PREHLED_PRED.jpg     testovací fotky bez LUTu (neupravené / ploché)
   PREHLED_TOP100_*.jpg 4 přehledové stránky (25 looků na stránku)
+  ZDROJE_FOTEK.txt     odkud jsou testovací fotky
+
+Jak byl vybrán TOP 100:
+  Každý z 1000 LUTů byl otestován na 1017 volně dostupných fotkách (Unsplash + Kodak).
+  Barevné fotky (792) byly převedeny na plochý "neupravený" vzhled, jako má video před gradingem.
+  Hodnotil se kontrast, sytost, přepálená/slitá místa, neonové barvy, pleť a plynulost přechodů,
+  a také jak LUT vypadá na 50 % na normálním (už kontrastním) záběru.
   ALL_1000_LUTs/       všech 1000 LUTů rozdělených do 15 stylů
 
 Styly: TealOrange, GoldenHour, TropicalBlue, SunsetAmber, KodakWarm (teplý filmový),
