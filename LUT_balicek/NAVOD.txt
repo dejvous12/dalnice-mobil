@@ -1,0 +1,27 @@
+LUT BALÍČEK – 1000 originálních LUTů + výběr TOP 100
+====================================================
+
+Složky:
+  TOP_100_LUTs/        100 nejlepších LUTů (.cube, 33x33x33), číslované podle pořadí
+  TOP_100_nahledy/     před/po náhled pro každý z TOP 100
+  PREHLED_TOP100_*.jpg 4 přehledové stránky (25 looků na stránku)
+  ALL_1000_LUTs/       všech 1000 LUTů rozdělených do 15 stylů
+
+Styly: TealOrange, GoldenHour, TropicalBlue, SunsetAmber, KodakWarm (teplý filmový),
+FujiGreen (filmový se zelenými tóny), MoodyDark, FadedFilm (matný retro), NordicCool,
+PastelDream, DuskPink (soumrak, růžovo-fialový), EmeraldJungle, CleanVivid, BleachBypass, ClassicBW.
+
+DŮLEŽITÉ – na jaké video:
+  LUTy jsou laděné na "plochý" záběr (jako tvůj příklad před/po: šedivý, málo kontrastu)
+  - DJI D-Log M / D-Log nejdřív převeď na Rec.709 (oficiální DJI LUT nebo Color Space Transform), pak dej tenhle LUT.
+  - Flat / Cine profil z mobilu nebo foťáku: dej LUT na 100 %.
+  - Běžné video z mobilu (už kontrastní): sniž intenzitu LUTu na 40–70 %.
+
+Jak použít:
+  CapCut:    Upravit > Úprava (Adjust) > LUT > Importovat LUT > vyber .cube > nastav sílu
+  DaVinci:   Color > LUTs (pravým klikem Open LUT folder, nakopíruj sem) > pravým na node > LUT
+  Premiere:  Lumetri Color > Creative > Look > Browse > .cube
+  Final Cut: Effects > Custom LUT > Choose Custom LUT
+  VN / InShot / Lightroom Mobile (video): import .cube přes Filtr / LUT
+
+Tip: po LUTu ještě dolaď expozici a vyvážení bílé každého klipu, LUT je "look", ne oprava expozice.
