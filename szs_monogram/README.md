@@ -26,3 +26,13 @@ Monogram **SZS** (Svět ze shora) ve stylu předlohy: lomená písmena S-Z-S ze 
 Text u návrhu 20 je ve SVG převedený na křivky (font Big Shoulders Display, licence OFL).
 
 Přegenerování: `python3 generate.py` (potřebuje `skia-python`).
+
+## Série „Spojené SZS“
+S plynule navazuje na Z a Z na S: horní i spodní lišta je jedna souvislá linka.
+20 variant × stejných 5 barev = dalších 100 návrhů ve složce `spojene/` (png, svg, přehledy).
+
+01 Základ · 02 Tenký · 03 Těžký · 04 Široký · 05 Kompaktní · 06 Zaoblený · 07 Obrys · 08 Dvojitá linka ·
+09 Kurzíva · 10 Akcentní Z · 11 Akcentní diagonály · 12 Jemné řezy · 13 Rychlost · 14 Vrtule · 15 Oranžový střed ·
+16 Odznak – čtverec · 17 Odznak – kruh · 18 3D hloubka · 19 Pixelový · 20 S nápisem
+
+Přegenerování: `python3 generate_spojene.py`
