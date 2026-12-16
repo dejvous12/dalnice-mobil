@@ -1,0 +1,348 @@
+1
+00:00:00,000 --> 00:00:00,412
+Ahoj!
+
+2
+00:00:00,412 --> 00:00:04,617
+V tomhle videu si ukážeme, jak upravovat odmocniny.
+
+3
+00:00:04,617 --> 00:00:07,009
+Naučíme se jeden hlavní trik:
+
+4
+00:00:07,009 --> 00:00:10,142
+každou odmocninu převedeme na mocninu.
+
+5
+00:00:10,142 --> 00:00:12,698
+Pak už stačí počítat se zlomky.
+
+6
+00:00:13,398 --> 00:00:17,288
+Nejdřív si připomeňme, co odmocnina znamená.
+
+7
+00:00:17,288 --> 00:00:22,505
+Třetí odmocnina z osmi je dva, protože dva na třetí je osm.
+
+8
+00:00:22,505 --> 00:00:24,008
+Odmocnina se ptá:
+
+9
+00:00:24,008 --> 00:00:29,667
+jaké číslo musím umocnit, abych dostal to, co je pod odmocninou?
+
+10
+00:00:30,367 --> 00:00:35,836
+Stejně tak třetí odmocnina z dvaceti sedmi je tři, a ze sto dvaceti pěti je to pět.
+
+11
+00:00:36,536 --> 00:00:39,853
+A teď to nejdůležitější z celého videa.
+
+12
+00:00:39,853 --> 00:00:45,637
+Odmocninu můžeš vždycky přepsat jako mocninu se zlomkem v exponentu.
+
+13
+00:00:45,637 --> 00:00:49,720
+Exponent pod odmocninou jde nahoru, do čitatele.
+
+14
+00:00:49,720 --> 00:00:55,589
+Odmocnitel, tedy to malé číslo u odmocniny, jde dolů, do jmenovatele.
+
+15
+00:00:56,289 --> 00:00:59,530
+Druhá odmocnina z a je a na jednu polovinu.
+
+16
+00:00:59,530 --> 00:01:03,751
+U obyčejné odmocniny se dvojka nepíše, ale pořád tam je.
+
+17
+00:01:04,451 --> 00:01:07,560
+Třetí odmocnina z a je a na jednu třetinu.
+
+18
+00:01:07,560 --> 00:01:11,409
+A třetí odmocnina z a na druhou je a na dvě třetiny.
+
+19
+00:01:12,109 --> 00:01:16,262
+A druhá odmocnina z a na třetí je a na tři poloviny.
+
+20
+00:01:16,262 --> 00:01:20,414
+Trojka zevnitř jde nahoru, dvojka od odmocniny dolů.
+
+21
+00:01:21,114 --> 00:01:23,696
+Na mocniny pak platí tři vzorečky.
+
+22
+00:01:23,696 --> 00:01:28,177
+Když násobíš mocniny se stejným základem, exponenty sčítáš.
+
+23
+00:01:28,877 --> 00:01:31,193
+Když dělíš, exponenty odčítáš.
+
+24
+00:01:31,193 --> 00:01:35,518
+Exponent ze jmenovatele odečteš od exponentu z čitatele.
+
+25
+00:01:36,218 --> 00:01:42,010
+A když umocňuješ mocninu, třeba když je odmocnina v odmocnině, exponenty násobíš.
+
+26
+00:01:42,710 --> 00:01:43,807
+A ještě pozor:
+
+27
+00:01:43,807 --> 00:01:46,705
+samotné písmenko a má exponent jedna.
+
+28
+00:01:46,705 --> 00:01:48,585
+Na to se často zapomíná.
+
+29
+00:01:49,285 --> 00:01:52,374
+Postup u každého příkladu je pořád stejný.
+
+30
+00:01:52,374 --> 00:01:52,962
+Za prvé:
+
+31
+00:01:52,962 --> 00:01:55,757
+všechny odmocniny převedeš na mocniny.
+
+32
+00:01:56,457 --> 00:01:57,181
+Za druhé:
+
+33
+00:01:57,181 --> 00:01:59,835
+podle vzorečků spočítáš exponent.
+
+34
+00:01:59,835 --> 00:02:02,891
+To je jen obyčejné počítání se zlomky.
+
+35
+00:02:03,591 --> 00:02:04,484
+A za třetí:
+
+36
+00:02:04,484 --> 00:02:08,057
+výsledek převedeš zpátky na jednu odmocninu.
+
+37
+00:02:08,057 --> 00:02:13,823
+Jmenovatel zlomku bude číslo u odmocniny, čitatel bude exponent uvnitř.
+
+38
+00:02:14,523 --> 00:02:16,872
+Zkusme první příklad z tabule:
+
+39
+00:02:16,872 --> 00:02:18,516
+x krát odmocnina z x.
+
+40
+00:02:19,216 --> 00:02:21,374
+Samotné x je x na prvou.
+
+41
+00:02:21,374 --> 00:02:24,702
+Odmocnina z x je x na jednu polovinu.
+
+42
+00:02:25,402 --> 00:02:27,854
+Násobíme, takže exponenty sečteme.
+
+43
+00:02:27,854 --> 00:02:31,028
+Jedna plus jedna polovina jsou tři poloviny.
+
+44
+00:02:31,728 --> 00:02:33,546
+A zpátky na odmocninu:
+
+45
+00:02:33,546 --> 00:02:38,920
+dvojka dole je druhá odmocnina, trojka nahoře je exponent uvnitř.
+
+46
+00:02:38,920 --> 00:02:41,814
+Výsledek je odmocnina z x na třetí.
+
+47
+00:02:42,514 --> 00:02:43,655
+Druhý příklad:
+
+48
+00:02:43,655 --> 00:02:48,384
+a na druhou, krát odmocnina z a, krát třetí odmocnina z a.
+
+49
+00:02:49,084 --> 00:02:50,534
+Převedeme na mocniny:
+
+50
+00:02:50,534 --> 00:02:54,264
+a na druhou, a na jednu polovinu a a na jednu třetinu.
+
+51
+00:02:54,964 --> 00:02:57,892
+Násobíme, tak exponenty sečteme.
+
+52
+00:02:57,892 --> 00:03:00,453
+Společný jmenovatel je šest:
+
+53
+00:03:00,453 --> 00:03:06,858
+dvanáct šestin, plus tři šestiny, plus dvě šestiny je sedmnáct šestin.
+
+54
+00:03:07,558 --> 00:03:12,593
+Takže a na sedmnáct šestin, neboli šestá odmocnina z a na sedmnáctou.
+
+55
+00:03:13,293 --> 00:03:14,294
+Teď dělení.
+
+56
+00:03:14,294 --> 00:03:18,207
+Třetí odmocnina z a, lomeno odmocninou z a.
+
+57
+00:03:18,907 --> 00:03:22,658
+Je to a na jednu třetinu lomeno a na jednu polovinu.
+
+58
+00:03:22,658 --> 00:03:24,822
+Při dělení exponenty odečteme.
+
+59
+00:03:25,522 --> 00:03:32,060
+Jedna třetina minus jedna polovina, to jsou dvě šestiny minus tři šestiny, tedy minus jedna šestina.
+
+60
+00:03:32,760 --> 00:03:36,268
+Záporný exponent znamená převrácenou hodnotu.
+
+61
+00:03:36,268 --> 00:03:39,775
+Výsledek je jedna lomeno šestá odmocnina z a.
+
+62
+00:03:40,475 --> 00:03:42,634
+A teď odmocnina v odmocnině:
+
+63
+00:03:42,634 --> 00:03:46,181
+čtvrtá odmocnina z b krát třetí odmocnina z b.
+
+64
+00:03:46,181 --> 00:03:47,724
+Postupujeme zevnitř.
+
+65
+00:03:48,424 --> 00:03:53,769
+Uvnitř je b na prvou krát b na jednu třetinu, to je b na čtyři třetiny.
+
+66
+00:03:53,769 --> 00:03:58,135
+A celá čtvrtá odmocnina znamená umocnit na jednu čtvrtinu.
+
+67
+00:03:58,835 --> 00:04:02,181
+Mocnina na mocninu, takže exponenty vynásobíme.
+
+68
+00:04:02,181 --> 00:04:05,811
+Čtyři třetiny krát jedna čtvrtina je jedna třetina.
+
+69
+00:04:06,511 --> 00:04:09,888
+A b na jednu třetinu je prostě třetí odmocnina z b.
+
+70
+00:04:09,888 --> 00:04:11,278
+Hezky se to zkrátilo.
+
+71
+00:04:11,978 --> 00:04:15,723
+Ještě jeden užitečný trik z tvých materiálů:
+
+72
+00:04:15,723 --> 00:04:17,340
+částečné odmocnění.
+
+73
+00:04:17,340 --> 00:04:19,808
+Třetí odmocnina ze čtyřiceti.
+
+74
+00:04:19,808 --> 00:04:26,021
+Čtyřicet rozložíme na osm krát pět, protože z osmi umíme třetí odmocninu.
+
+75
+00:04:26,721 --> 00:04:31,698
+Třetí odmocnina z osmi je dva, takže dvojka vyleze před odmocninu.
+
+76
+00:04:31,698 --> 00:04:35,016
+Výsledek je dva krát třetí odmocnina z pěti.
+
+77
+00:04:35,716 --> 00:04:36,419
+Shrnutí:
+
+78
+00:04:36,419 --> 00:04:39,842
+odmocninu přepiš na mocninu se zlomkem.
+
+79
+00:04:39,842 --> 00:04:44,407
+Exponenty sčítej, odčítej nebo násob podle vzorečků.
+
+80
+00:04:44,407 --> 00:04:47,743
+A výsledek přepiš zpátky na odmocninu.
+
+81
+00:04:48,443 --> 00:04:51,735
+Teď zkus sám příklad dvanáct z tabule:
+
+82
+00:04:51,735 --> 00:04:54,595
+odmocnina z x krát odmocnina z x.
+
+83
+00:04:54,595 --> 00:04:57,194
+Zastav si video a spočítej to.
+
+84
+00:05:01,894 --> 00:05:02,691
+Výsledek:
+
+85
+00:05:02,691 --> 00:05:07,294
+uvnitř je x na tři poloviny, jako v prvním příkladu.
+
+86
+00:05:07,294 --> 00:05:16,236
+Odmocnina znamená krát jedna polovina, takže x na tři čtvrtiny, neboli čtvrtá odmocnina z x na třetí.
+
+87
+00:05:16,236 --> 00:05:18,272
+Hodně štěstí u písemky!
+
